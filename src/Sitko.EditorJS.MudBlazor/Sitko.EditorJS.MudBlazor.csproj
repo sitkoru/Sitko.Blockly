@@ -1,11 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
     <PropertyGroup>
-        <TargetFramework>net8.0</TargetFramework>
-        <Nullable>enable</Nullable>
-        <ImplicitUsings>enable</ImplicitUsings>
+        <Description>MudBlazor block display components for Sitko.EditorJS.</Description>
     </PropertyGroup>
-  
+
     <ItemGroup>
       <ProjectReference Include="..\Sitko.EditorJS.Blazor\Sitko.EditorJS.Blazor.csproj" />
       <ProjectReference Include="..\Sitko.EditorJS\Sitko.EditorJS.csproj" />
