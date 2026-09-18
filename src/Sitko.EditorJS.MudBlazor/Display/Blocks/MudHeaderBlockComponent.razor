@@ -1,11 +1,9 @@
-﻿@using global::MudBlazor
-@inherits HeaderBlockComponent
+@using global::MudBlazor
+@using Sitko.EditorJS.Blocks.Header
+@inherits BlockComponent<HeaderBlock>
 
-@switch (Block.Data.Level)
-{
-    case 2: <MudText Typo="Typo.h2">@Block.Data.Text</MudText>
-        break;
-    case 3: <MudText Typo="Typo.h3">@Block.Data.Text</MudText>
-        break;
+<MudText Typo="@GetTypo()">@Block.Data.Text</MudText>
+
+@code {
+    private Typo GetTypo() => Block.Data.Level is >= 1 and <= 6 ? Enum.Parse<Typo>($"h{Block.Data.Level}") : Typo.h2;
 }
-

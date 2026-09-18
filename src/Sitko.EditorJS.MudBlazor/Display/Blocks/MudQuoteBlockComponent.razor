@@ -1,12 +1,16 @@
-﻿@inherits QuoteBlockComponent
+@using Sitko.EditorJS.Blocks.Quote
+@inherits BlockComponent<QuoteBlock>
 
 <blockquote class="blockquote">
     <div>
-        @((MarkupString)Block.Data.Text)
+        @Html.Sanitize(Block.Data.Text)
     </div>
-    <footer class="author">
-        <cite>
-           @((MarkupString)Block.Data.Caption)
-        </cite>
-    </footer>
+    @if (!string.IsNullOrWhiteSpace(Block.Data.Caption))
+    {
+        <footer class="author">
+            <cite>
+                @Html.Sanitize(Block.Data.Caption)
+            </cite>
+        </footer>
+    }
 </blockquote>

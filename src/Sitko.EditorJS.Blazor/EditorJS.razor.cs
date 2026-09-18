@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+using System.Globalization;
+using System.Text.Json;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.Extensions.Options;
@@ -12,24 +13,42 @@ namespace Sitko.EditorJS.Blazor;
 
 public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 {
-    private static readonly JsonSerializerOptions PrettyPrintJsonOptions = new() { WriteIndented = true };
-
     private DotNetObjectReference<EditorJS>? instance;
+
+    // What the client currently has - lets OnParametersSetAsync tell "value changed under us
+    // externally (e.g. a form Reset)" apart from "value changed because the editor itself saved it".
+    private EditorJSData? lastSentData;
+
     [Inject] protected AntiforgeryStateProvider AntiForgery { get; set; } = null!;
     [Inject] protected IScriptInjector ScriptInjector { get; set; } = null!;
-    [Inject] protected IBlocksAccessor BlocksAccessor { get; set; } = null!;
+    [Inject] protected IEnumerable<EditorJSTool> Tools { get; set; } = null!;
     [Inject] protected IOptions<EditorJSOptions> EditorJSOptions { get; set; } = null!;
     [Inject] protected IJSRuntime JsRuntime { get; set; } = null!;
 
-    [Parameter] public string? Config { get; set; }
-
     public Guid Id { get; } = Guid.NewGuid();
 
-    public ValueTask DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         GC.SuppressFinalize(this);
         instance?.Dispose();
-        return DestroyEditor();
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.destroy", Id.ToString());
+        }
+        catch (JSDisconnectedException)
+        {
+            // circuit is already gone - nothing left to clean up client-side
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await base.OnParametersSetAsync();
+        if (instance is not null && !ReferenceEquals(CurrentValue, lastSentData))
+        {
+            lastSentData = CurrentValue;
+            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.render", Id.ToString(), CurrentValue);
+        }
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -45,37 +64,40 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
                     InjectScope.Scoped),
                 ScriptInjectRequest.FromUrl("editorjs", EditorJSOptions.Value.EditorJSScriptUrl, InjectScope.Scoped)
             };
-            foreach (var (key, script) in BlocksAccessor.GetScripts())
+            foreach (var tool in Tools)
             {
-                injectRequests.Add(ScriptInjectRequest.FromUrl($"editorjs-{key}", script, InjectScope.Scoped));
+                injectRequests.Add(ScriptInjectRequest.FromUrl($"editorjs-{tool.Key}", tool.ScriptUrl,
+                    InjectScope.Scoped));
             }
 
             await ScriptInjector.InjectAsync(injectRequests, InitializeEditorAsync);
         }
     }
 
-    private async Task InitializeEditorAsync(CancellationToken cancellationToken) =>
-        await ScriptInjector.InjectAsync(ScriptInjectRequest.Inline(Id.ToString(), $$"""
-              window.SitkoEditorJS.antiForgeryToken = '{{AntiForgery.GetAntiforgeryToken()?.Value}}';
-              window.SitkoEditorJS.configs['{{Id}}'] = {
-                    holder: '{{Id}}',
-                    tools: {
-                        {{GetConfig()}}
-                    }
-              };
-              """), async _ =>
-        {
-            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.init", cancellationToken, Id.ToString(),
-                instance, CurrentValue);
-        }, cancellationToken);
+    private async Task InitializeEditorAsync(CancellationToken cancellationToken)
+    {
+        lastSentData = CurrentValue;
+        var toolsPayload = Tools.Select(tool => new { tool.Key, tool.ClassName, tool.Config });
+        await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.init", cancellationToken, Id.ToString(), instance,
+            CurrentValue, toolsPayload, GetI18n(), AntiForgery.GetAntiforgeryToken()?.Value);
+    }
 
-    private string GetConfig() => Config ?? BlocksAccessor.GetConfig(Id);
+    // Looks for an embedded Resources/i18n.<culture>.json (e.g. i18n.ru.json) matching the current
+    // UI culture. No match (including English, EditorJS's own default) means no i18n override.
+    private static JsonElement? GetI18n()
+    {
+        var culture = CultureInfo.CurrentUICulture;
+        using var stream = GetI18nStream(culture.Name) ?? GetI18nStream(culture.TwoLetterISOLanguageName);
+        return stream is null ? null : JsonSerializer.Deserialize<JsonElement>(stream);
+    }
 
-    private ValueTask DestroyEditor() => JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.destroy", Id);
+    private static Stream? GetI18nStream(string cultureName) =>
+        typeof(EditorJS).Assembly.GetManifestResourceStream($"Sitko.EditorJS.Blazor.Resources.i18n.{cultureName}.json");
 
     [JSInvokable]
     public Task OnSave(EditorJSData data)
     {
+        lastSentData = data;
         CurrentValue = data;
         StateHasChanged();
         return Task.CompletedTask;
@@ -88,7 +110,4 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         validationErrorMessage = "";
         return false;
     }
-
-    // private async ValueTask UpdateEditorAsync() =>
-    //     await JsRuntime.InvokeVoidAsync("window.SitkoBlazorCKEditor.update", Id, EditorValue);
 }

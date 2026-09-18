@@ -3,7 +3,6 @@
     @{
         var counterType = Items.FirstOrDefault()?.ItemMeta.CounterType ?? "numeric";
         var start = Items.FirstOrDefault()?.ItemMeta.Start ?? 1;
-        var index = 0;
     }
     @switch (Style)
     {
@@ -11,13 +10,11 @@
             <ol style="list-style-type:@counterType;" start="@start">
                 @foreach (var item in Items)
                 {
-                    var jIndex = index;
-                    <li>@item.Content</li>
+                    <li>@Html.Sanitize(item.Content)</li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style" Level="@jIndex"/>
+                        <ListComponent Items="item.Items" Style="@Style"/>
                     }
-                    index++;
                 }
             </ol>
             break;
@@ -26,11 +23,11 @@
                 @foreach (var item in Items)
                 {
                     <li>
-                        <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" Label="@item.Content" LabelPlacement="Placement.Right"/>
+                        <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true" Label="@item.Content" LabelPlacement="Placement.Right"/>
                     </li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style" Level="@(Level + 1)"/>
+                        <ListComponent Items="item.Items" Style="@Style"/>
                     }
                 }
             </ul>
@@ -39,10 +36,10 @@
             <ul>
                 @foreach (var item in Items)
                 {
-                    <li>@item.Content</li>
+                    <li>@Html.Sanitize(item.Content)</li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style" Level="@(Level + 1)"/>
+                        <ListComponent Items="item.Items" Style="@Style"/>
                     }
                 }
             </ul>

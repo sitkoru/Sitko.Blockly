@@ -1,0 +1,18 @@
+@using Microsoft.Extensions.Options
+@using Sitko.EditorJS.Blocks
+@inject IOptions<EditorJSDisplayOptions> DisplayOptions
+@foreach (var block in Blocks)
+{
+    if (DisplayOptions.Value.Components.TryGetValue(block.GetType(), out var component))
+    {
+        <div class="editorjs editorjs-@ContentBlocksRegistry.GetKey(block.GetType())" @key="block.Id">
+            <DynamicComponent Type="component" Parameters="@GetParameters(block)"/>
+        </div>
+    }
+}
+
+@code {
+    [EditorRequired] [Parameter] public IEnumerable<ContentBlock> Blocks { get; set; } = null!;
+
+    private static Dictionary<string, object> GetParameters(ContentBlock block) => new() { ["Block"] = block };
+}

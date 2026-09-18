@@ -1,0 +1,8 @@
+.editorjs {
+  margin-bottom: 40px;
+  position: relative;
+}
+
+.editorjs-gallery img {
+  max-width: 100%;
+}

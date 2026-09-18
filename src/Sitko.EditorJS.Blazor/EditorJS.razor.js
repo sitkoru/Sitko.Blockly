@@ -1,54 +1,60 @@
-﻿if (!window.SitkoEditorJS) {
+if (!window.SitkoEditorJS) {
   window.SitkoEditorJS = {
-    editors: [],
-    configs: {},
+    editors: {},
     instances: {},
-    timeouts: [],
-    init: function (id, instance, data) {
+    timeouts: {},
+    init: function (id, instance, data, tools, i18n, antiForgeryToken) {
       window.SitkoEditorJS.instances[id] = instance;
-      const editorConfig = window.SitkoEditorJS.configs[id];
-      editorConfig.minHeight = 0;
-      editorConfig.data = data;
-      editorConfig.onChange = (api, event) => {
-        window.SitkoEditorJS.editors[id].save().then((outputData) => {
+      const editorConfig = {
+        holder: id,
+        minHeight: 0,
+        data: data,
+        tools: {},
+        onChange: function () {
           if (window.SitkoEditorJS.timeouts[id]) {
             clearTimeout(window.SitkoEditorJS.timeouts[id]);
           }
           window.SitkoEditorJS.timeouts[id] = setTimeout(function () {
-            console.debug(id, 'Update text', outputData);
-            window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', outputData);
             delete window.SitkoEditorJS.timeouts[id];
-          }, 50)
-        }).catch((error) => {
-          console.log('Saving failed: ', error)
-        });
+            window.SitkoEditorJS.editors[id].save().then(function (outputData) {
+              window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', outputData);
+            }).catch(function (error) {
+              console.error('EditorJS save failed', error);
+            });
+          }, 300); // ponytail: fixed debounce, make it a config option if an app ever needs to tune it
+        }
       };
-
-      // for (const [key, value] of Object.entries(config.tools)) {
-      //   editorConfig.tools[key] = {
-      //     class: window[value.className],
-      //     config: value.config
-      //   }
-      // }
-      console.log(editorConfig);
+      if (i18n) {
+        editorConfig.i18n = {messages: i18n};
+      }
+      for (const tool of tools) {
+        const config = tool.config || {};
+        if (config.endpoints) {
+          config.additionalRequestHeaders = {RequestVerificationToken: antiForgeryToken};
+        }
+        editorConfig.tools[tool.key] = {class: window[tool.className], config: config};
+      }
       window.SitkoEditorJS.editors[id] = new EditorJS(editorConfig);
     },
-    // update: function (id, content) {
-    //   if (this.editors.hasOwnProperty(id)) {
-    //     var editor = this.editors[id];
-    //     var oldData = editor.getData();
-    //     if (oldData !== content) {
-    //       //console.debug(id, 'Update value', oldData, content);
-    //       editor.setData(content);
-    //     }
-    //   }
-    // },
+    render: function (id, data) {
+      const editor = window.SitkoEditorJS.editors[id];
+      if (editor) {
+        editor.isReady.then(function () {
+          editor.render(data);
+        });
+      }
+    },
     destroy: function (id) {
-      // if (this.editors.hasOwnProperty(id)) {
-      //   //console.debug('Destroy editor');
-      //   this.editors[id].destroy();
-      //   delete this.editors[id];
-      // }
+      if (window.SitkoEditorJS.timeouts[id]) {
+        clearTimeout(window.SitkoEditorJS.timeouts[id]);
+        delete window.SitkoEditorJS.timeouts[id];
+      }
+      const editor = window.SitkoEditorJS.editors[id];
+      if (editor) {
+        editor.destroy();
+        delete window.SitkoEditorJS.editors[id];
+      }
+      delete window.SitkoEditorJS.instances[id];
     }
-  }
+  };
 }

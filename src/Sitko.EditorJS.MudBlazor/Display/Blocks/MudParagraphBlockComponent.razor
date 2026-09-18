@@ -1,2 +1,3 @@
-﻿@inherits ParagraphBlockComponent
-@((MarkupString)Block.Data.Text)
+@using Sitko.EditorJS.Blocks.Paragraph
+@inherits BlockComponent<ParagraphBlock>
+@Html.Sanitize(Block.Data.Text)

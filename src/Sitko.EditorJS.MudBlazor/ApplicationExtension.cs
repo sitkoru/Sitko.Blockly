@@ -1,13 +1,36 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
+using Sitko.Blazor.ScriptInjector;
+using Sitko.EditorJS.Blazor.Display;
+using Sitko.EditorJS.Blocks.Gallery;
+using Sitko.EditorJS.Blocks.Header;
+using Sitko.EditorJS.Blocks.Image;
+using Sitko.EditorJS.Blocks.List;
+using Sitko.EditorJS.Blocks.Paragraph;
+using Sitko.EditorJS.Blocks.Quote;
+using Sitko.EditorJS.Blocks.SimpleImage;
+using Sitko.EditorJS.Blocks.Table;
+using Sitko.EditorJS.Configuration;
+using Sitko.EditorJS.MudBlazor.Display.Blocks;
 
 namespace Sitko.EditorJS.MudBlazor;
 
 public static class ApplicationExtension
 {
-    public static EditorJSMudBlazor<TImageData> AddEditorJSMudBlazor<TImageData>(this IServiceCollection serviceCollection)
+    public static IEditorJSBuilder AddEditorJSMudBlazor<TImageData>(this IServiceCollection serviceCollection)
         where TImageData : class, new()
     {
-        var builder = new EditorJSMudBlazor<TImageData>(serviceCollection);
-        return builder;
+        serviceCollection.AddScriptInjector();
+        serviceCollection.Configure<EditorJSDisplayOptions>(options =>
+        {
+            options.Components[typeof(HeaderBlock)] = typeof(MudHeaderBlockComponent);
+            options.Components[typeof(ParagraphBlock)] = typeof(MudParagraphBlockComponent);
+            options.Components[typeof(QuoteBlock)] = typeof(MudQuoteBlockComponent);
+            options.Components[typeof(ListBlock)] = typeof(MudListBlockComponent);
+            options.Components[typeof(TableBlock)] = typeof(MudTableBlockComponent);
+            options.Components[typeof(SimpleImageBlock)] = typeof(MudSimpleImageBlockComponent);
+            options.Components[typeof(ImageBlock<TImageData>)] = typeof(MudImageBlockComponent<TImageData>);
+            options.Components[typeof(GalleryBlock<TImageData>)] = typeof(MudGalleryBlockComponent<TImageData>);
+        });
+        return serviceCollection.AddEditorJS().AddDefaultBlocks<TImageData>();
     }
 }

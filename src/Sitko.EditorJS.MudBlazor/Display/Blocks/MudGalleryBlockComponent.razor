@@ -1,4 +1,5 @@
-﻿@inherits GalleryBlockComponent<TImageData>
+@using Sitko.EditorJS.Blocks.Gallery
+@inherits BlockComponent<GalleryBlock<TImageData>>
 @typeparam TImageData
 
 @if (Block.Data.Style == "slider")
@@ -22,4 +23,3 @@ else
 
     <div class="clearfix"></div>
 }
-
