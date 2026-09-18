@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Nodes;
 using FluentAssertions;
 using Sitko.EditorJS.Blocks;
 using Sitko.EditorJS.Blocks.Paragraph;
@@ -118,5 +117,21 @@ public class JsonTests
         json.Should().Contain("\"type\":\"paragraph\"").And.Contain("\"type\":\"simpleImage\"");
         var data2 = JsonSerializer.Deserialize<EditorJSData>(json);
         data2.Should().BeEquivalentTo(data);
+    }
+
+    [Theory]
+    [InlineData("""{"id": "1", "type": 42, "data": {}}""")]
+    [InlineData("""{"id": "1", "type": {"nested": true}, "data": {}}""")]
+    [InlineData("""{"id": "1", "data": {}}""")]
+    public void Deserialize_NonStringOrMissingType_ReturnsUnknownBlockInsteadOfThrowing(string blockJson)
+    {
+        ContentBlocksRegistry.Clear();
+        var json = $$"""{"time": 1, "version": "1", "blocks": [{{blockJson}}]}""";
+
+        var deserialize = () => JsonSerializer.Deserialize<EditorJSData>(json);
+
+        deserialize.Should().NotThrow();
+        deserialize().Should().NotBeNull();
+        deserialize()!.Blocks.Should().ContainSingle().Which.Should().BeOfType<UnknownBlock>();
     }
 }

@@ -15,13 +15,14 @@ public class ContentBlockConverter : JsonConverter<ContentBlock>
             return null;
         }
 
-        var key = node["type"]?.GetValue<string>();
-        if (key is not null && ContentBlocksRegistry.TryGetType(key, out var blockType))
+        if (node["type"] is JsonValue typeValue && typeValue.TryGetValue<string>(out var key) &&
+            ContentBlocksRegistry.TryGetType(key, out var blockType))
         {
             return (ContentBlock?)node.Deserialize(blockType, options);
         }
 
-        return new UnknownBlock { Id = node["id"]?.GetValue<string>() ?? "", Raw = node };
+        var id = node["id"] is JsonValue idValue && idValue.TryGetValue<string>(out var idString) ? idString : "";
+        return new UnknownBlock { Id = id, Raw = node };
     }
 
     public override void Write(Utf8JsonWriter writer, ContentBlock value, JsonSerializerOptions options)

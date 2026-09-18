@@ -10,9 +10,6 @@ using Sitko.EditorJS.Data;
 
 namespace Sitko.EditorJS.Validation;
 
-// Validates the default block set. An app with its own blocks (or that wants to skip some of these
-// rules) writes its own AbstractValidator<EditorJSData> instead of subclassing this one - a
-// SetInheritanceValidator chain isn't meant to be extended piecemeal after construction.
 public class EditorJSDataValidator<TImageData> : AbstractValidator<EditorJSData>
     where TImageData : class, new()
 {

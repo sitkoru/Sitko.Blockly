@@ -14,9 +14,6 @@ namespace Sitko.EditorJS.Blazor;
 public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 {
     private DotNetObjectReference<EditorJS>? instance;
-
-    // What the client currently has - lets OnParametersSetAsync tell "value changed under us
-    // externally (e.g. a form Reset)" apart from "value changed because the editor itself saved it".
     private EditorJSData? lastSentData;
 
     [Inject] protected AntiforgeryStateProvider AntiForgery { get; set; } = null!;
@@ -37,7 +34,6 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         }
         catch (JSDisconnectedException)
         {
-            // circuit is already gone - nothing left to clean up client-side
         }
     }
 
@@ -82,8 +78,6 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
             CurrentValue, toolsPayload, GetI18n(), AntiForgery.GetAntiforgeryToken()?.Value);
     }
 
-    // Looks for an embedded Resources/i18n.<culture>.json (e.g. i18n.ru.json) matching the current
-    // UI culture. No match (including English, EditorJS's own default) means no i18n override.
     private static JsonElement? GetI18n()
     {
         var culture = CultureInfo.CurrentUICulture;

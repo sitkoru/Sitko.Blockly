@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
@@ -7,6 +8,8 @@ using Sitko.Core.App.Web;
 using Sitko.Core.Storage;
 using Sitko.EditorJS.Blocks.Image;
 using Sitko.EditorJS.Data;
+
+[assembly: InternalsVisibleTo("Sitko.EditorJS.ImageStorage.Server.Tests")]
 
 namespace Sitko.EditorJS.Image;
 
@@ -23,16 +26,7 @@ public class EditorJSImageModule<TStorageOptions> : BaseApplicationModule<Editor
             async (IFormFile image, IStorage<TStorageOptions> storage,
                 ILogger<EditorJSImageModule<TStorageOptions>> logger) =>
             {
-                // ponytail: ContentType is client-supplied and can be spoofed. Good enough to reject
-                // obviously-wrong uploads without adding a magic-byte sniffing dependency; add one if
-                // this endpoint ever needs to resist a deliberately malicious client.
-                if (string.IsNullOrEmpty(image.ContentType) ||
-                    !image.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
-                {
-                    return ImageUploadResult.Failed();
-                }
-
-                if (image.Length > options.MaxFileSize)
+                if (!IsValidUpload(image.ContentType, image.Length, options.MaxFileSize))
                 {
                     return ImageUploadResult.Failed();
                 }
@@ -53,6 +47,15 @@ public class EditorJSImageModule<TStorageOptions> : BaseApplicationModule<Editor
                 }
             });
     }
+
+    // ponytail: ContentType is client-supplied and can be spoofed. Good enough to reject
+    // obviously-wrong uploads without adding a magic-byte sniffing dependency; add one if this
+    // endpoint ever needs to resist a deliberately malicious client.
+    internal static bool IsValidUpload(string? contentType, long length, long maxFileSize) =>
+        !string.IsNullOrEmpty(contentType) &&
+        contentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase) &&
+        length > 0 &&
+        length <= maxFileSize;
 }
 
 public class EditorJSImageModuleOptions<TStorageOptions> : BaseModuleOptions where TStorageOptions : StorageOptions

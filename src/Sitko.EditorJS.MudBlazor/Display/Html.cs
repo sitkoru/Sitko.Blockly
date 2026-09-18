@@ -1,3 +1,4 @@
+using AngleSharp.Dom;
 using Ganss.Xss;
 using Microsoft.AspNetCore.Components;
 
@@ -8,11 +9,24 @@ namespace Sitko.EditorJS.MudBlazor.Display;
 // actually produce are allowed; everything else gets stripped instead of rendered raw.
 internal static class Html
 {
-    private static readonly HtmlSanitizer Sanitizer = new(new HtmlSanitizerOptions
-    {
-        AllowedTags = new HashSet<string> { "b", "i", "u", "s", "mark", "code", "br", "a" },
-        AllowedAttributes = new HashSet<string> { "href" }
-    });
+    private static readonly HtmlSanitizer Sanitizer = CreateSanitizer();
 
     public static MarkupString Sanitize(string? value) => (MarkupString)Sanitizer.Sanitize(value ?? "");
+
+    private static HtmlSanitizer CreateSanitizer()
+    {
+        var sanitizer = new HtmlSanitizer(new HtmlSanitizerOptions
+        {
+            AllowedTags = new HashSet<string> { "b", "i", "u", "s", "mark", "code", "br", "a" },
+            AllowedAttributes = new HashSet<string> { "href" }
+        });
+        sanitizer.PostProcessNode += (_, e) =>
+        {
+            if (e.Node is IElement { TagName: "A" } link)
+            {
+                link.SetAttribute("rel", "noopener noreferrer");
+            }
+        };
+        return sanitizer;
+    }
 }

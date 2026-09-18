@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using Sitko.Blazor.ScriptInjector;
 using Sitko.EditorJS.Blazor.Display;
@@ -11,6 +12,8 @@ using Sitko.EditorJS.Blocks.SimpleImage;
 using Sitko.EditorJS.Blocks.Table;
 using Sitko.EditorJS.Configuration;
 using Sitko.EditorJS.MudBlazor.Display.Blocks;
+
+[assembly: InternalsVisibleTo("Sitko.EditorJS.MudBlazor.Tests")]
 
 namespace Sitko.EditorJS.MudBlazor;
 
