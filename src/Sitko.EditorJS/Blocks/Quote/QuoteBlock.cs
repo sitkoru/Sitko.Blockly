@@ -1,4 +1,4 @@
 namespace Sitko.EditorJS.Blocks.Quote;
 
-[ContentBlock("Quote")]
+[ContentBlock("quote")]
 public record QuoteBlock : ContentBlock<QuoteBlockData>;

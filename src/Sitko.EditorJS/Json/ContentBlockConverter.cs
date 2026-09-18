@@ -1,81 +1,39 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
-using System.Text.Json.Serialization.Metadata;
 using Sitko.EditorJS.Blocks;
 
 namespace Sitko.EditorJS.Json;
 
 public class ContentBlockConverter : JsonConverter<ContentBlock>
 {
-    private readonly JsonSerializerOptions jsonSerializerOptions;
-    private const string TypePropertyName = "type";
-
-    public ContentBlockConverter()
-    {
-        var polymorphismOptions = new JsonPolymorphismOptions()
-        {
-            TypeDiscriminatorPropertyName = TypePropertyName,
-            IgnoreUnrecognizedTypeDiscriminators = true,
-            UnknownDerivedTypeHandling = JsonUnknownDerivedTypeHandling.FailSerialization
-        };
-
-        foreach (var (key, type) in ContentBlocksRegistry.GetBlockTypes())
-        {
-            polymorphismOptions.DerivedTypes.Add(new JsonDerivedType(type, key));
-        }
-
-        jsonSerializerOptions = new JsonSerializerOptions()
-        {
-            TypeInfoResolver = new ContentBlocksTypeResolver(polymorphismOptions)
-        };
-    }
-
     public override ContentBlock? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        var readerClone = reader;
-        var typePropertyFound = false;
-        while (readerClone.Read())
+        var node = JsonNode.Parse(ref reader)?.AsObject();
+        if (node is null)
         {
-            if (readerClone.TokenType != JsonTokenType.PropertyName)
-            {
-                continue;
-            }
-
-            var propertyName = readerClone.GetString();
-            if (propertyName != TypePropertyName)
-            {
-                continue;
-            }
-
-            typePropertyFound = true;
-
-            break;
+            return null;
         }
 
-        ContentBlock? block = null;
-        if (typePropertyFound)
+        var key = node["type"]?.GetValue<string>();
+        if (key is not null && ContentBlocksRegistry.TryGetType(key, out var blockType))
         {
-            readerClone.Read();
-            if (readerClone.TokenType != JsonTokenType.String)
-            {
-                throw new JsonException();
-            }
-
-            var key = readerClone.GetString();
-
-            if (!string.IsNullOrEmpty(key))
-            {
-                var descriptor = ContentBlocksRegistry.GetBlockMetadata(key);
-                if (JsonSerializer.Deserialize(ref reader, descriptor.BlockType, options) is ContentBlock contentBlock)
-                {
-                    block = contentBlock;
-                }
-            }
+            return (ContentBlock?)node.Deserialize(blockType, options);
         }
 
-        return block;
+        return new UnknownBlock { Id = node["id"]?.GetValue<string>() ?? "", Raw = node };
     }
 
-    public override void Write(Utf8JsonWriter writer, ContentBlock value, JsonSerializerOptions options) =>
-        JsonSerializer.Serialize(writer, value, typeof(IContentBlock), jsonSerializerOptions);
+    public override void Write(Utf8JsonWriter writer, ContentBlock value, JsonSerializerOptions options)
+    {
+        if (value is UnknownBlock unknown)
+        {
+            unknown.Raw.WriteTo(writer, options);
+            return;
+        }
+
+        var node = JsonSerializer.SerializeToNode(value, value.GetType(), options)!.AsObject();
+        node["type"] = ContentBlocksRegistry.GetKey(value.GetType());
+        node.WriteTo(writer, options);
+    }
 }

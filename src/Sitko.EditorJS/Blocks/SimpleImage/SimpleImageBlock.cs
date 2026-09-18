@@ -1,4 +1,4 @@
 namespace Sitko.EditorJS.Blocks.SimpleImage;
 
-[ContentBlock("simple-image")]
+[ContentBlock("simpleImage")]
 public record SimpleImageBlock : ContentBlock<SimpleImageBlockData>;

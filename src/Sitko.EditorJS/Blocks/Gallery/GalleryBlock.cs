@@ -1,4 +1,4 @@
 ﻿namespace Sitko.EditorJS.Blocks.Gallery;
 
-[ContentBlock("ImageGallery")]
+[ContentBlock("gallery")]
 public record GalleryBlock<TData> : ContentBlock<GalleryBlockData<TData>> where TData : class, new();

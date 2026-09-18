@@ -6,19 +6,8 @@ public abstract record ContentBlockOptions<TBlock, TConfig> : IContentBlockOptio
 {
     public abstract string ScriptUrl { get; set; }
     public abstract string ClassName { get; set; }
-
-    public string GetConfig(Guid id) => $$"""
-                                                  {
-                                                    class: window['{{ClassName}}'],
-                                                    config: {
-                                                        {{GetToolConfig(id)}}
-                                                     }
-                                                  }
-                                                  """;
-
-    protected virtual string GetToolConfig(Guid id) => "";
-
     public TConfig Config { get; } = new();
+    object IContentBlockOptions.Config => Config;
 }
 
 public abstract record ContentBlockOptions<TBlock> : ContentBlockOptions<TBlock, ContentBlockConfig>

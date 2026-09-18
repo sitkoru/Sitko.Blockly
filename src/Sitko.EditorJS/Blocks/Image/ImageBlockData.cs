@@ -5,5 +5,5 @@ namespace Sitko.EditorJS.Blocks.Image;
 
 public record ImageBlockData<TData> : BaseImageBlockData where TData : class, new()
 {
-    [JsonPropertyName("file")] public ImageBlockDataFile<TData> File { get; set; }
+    [JsonPropertyName("file")] public ImageBlockDataFile<TData> File { get; set; } = new();
 }

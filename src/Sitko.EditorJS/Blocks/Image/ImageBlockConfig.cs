@@ -1,15 +1,14 @@
-﻿namespace Sitko.EditorJS.Blocks.Image;
+namespace Sitko.EditorJS.Blocks.Image;
 
 public record ImageBlockConfig : ContentBlockConfig
 {
     public string Types { get; set; } = "image/*";
-
-    public string CaptionPlaceholder { get; set; } = "Caption";
-
+    public string? CaptionPlaceholder { get; set; }
     public string? ButtonContent { get; set; }
-    public string ByFileUploadUrl { get; set; } = "/upload/file";
-    public string ByUrlUploadUrl { get; set; } = "/upload/url";
+    public ImageBlockEndpoints Endpoints { get; set; } = new();
+}
 
-    // [JsonPropertyName("uploader")]
-    // public ImageBlockUploader Uploader { get; set; } = new();
+public record ImageBlockEndpoints
+{
+    public string ByFile { get; set; } = "/upload/file";
 }

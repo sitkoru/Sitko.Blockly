@@ -1,13 +1,9 @@
-﻿namespace Sitko.EditorJS.Blocks;
+namespace Sitko.EditorJS.Blocks;
 
 public static class ContentBlocksRegistry
 {
-    private static readonly Dictionary<string, ContentBlockRegistration> BlocksByKey = new();
-    private static readonly Dictionary<Type, ContentBlockRegistration> BlocksByType = new();
-
-
-    public static IReadOnlyDictionary<string, Type> GetBlockTypes() =>
-        BlocksByType.ToDictionary(block => block.Value.Key, block => block.Key);
+    private static readonly Dictionary<string, Type> TypesByKey = new();
+    private static readonly Dictionary<Type, string> KeysByType = new();
 
     public static void Register<TBlock, TBlockOptions>() where TBlock : ContentBlock
         where TBlockOptions : IContentBlockOptions<TBlock>
@@ -16,33 +12,39 @@ public static class ContentBlocksRegistry
                             .OfType<ContentBlockAttribute>().FirstOrDefault() ??
                         throw new InvalidOperationException(
                             $"Class {typeof(TBlock)} should have {typeof(ContentBlockAttribute)} attribute");
-        if (BlocksByType.ContainsKey(typeof(TBlock)))
+
+        // ponytail: re-registering the same (key, type) pair is a no-op, so a process that calls
+        // AddEditorJS() more than once (multiple hosts, tests) doesn't blow up. Upgrade to per-host
+        // registries if that process ever needs two different block sets side by side.
+        if (KeysByType.TryGetValue(typeof(TBlock), out var existingKeyForType))
         {
-            throw new InvalidOperationException($"Block {typeof(TBlock)} already registered");
+            if (existingKeyForType != attribute.Key)
+            {
+                throw new InvalidOperationException(
+                    $"Block {typeof(TBlock)} already registered with key '{existingKeyForType}'");
+            }
+
+            return;
         }
 
-        if (BlocksByKey.TryGetValue(attribute.Key, out var blockRegistration))
+        if (TypesByKey.TryGetValue(attribute.Key, out var existingType))
         {
             throw new InvalidOperationException(
-                $"Block with key {attribute.Key} already registered: {blockRegistration.BlockType}");
+                $"Block with key '{attribute.Key}' already registered: {existingType}");
         }
 
-        var registration = new ContentBlockRegistration(attribute.Key, typeof(TBlock), typeof(TBlockOptions));
-        BlocksByType[typeof(TBlock)] = registration;
-        BlocksByKey[attribute.Key] = registration;
-        //PolymorphismOptions.DerivedTypes.Add(new JsonDerivedType(typeof(TBlock), attribute.Key));
+        TypesByKey[attribute.Key] = typeof(TBlock);
+        KeysByType[typeof(TBlock)] = attribute.Key;
     }
 
-    internal static ContentBlockRegistration GetKey<TBlock>() where TBlock : ContentBlock => GetKey(typeof(TBlock));
-    internal static ContentBlockRegistration GetKey(Type blockType) => BlocksByType[blockType];
+    public static bool TryGetType(string key, out Type type) => TypesByKey.TryGetValue(key, out type!);
 
-    internal static ContentBlockRegistration GetBlockMetadata(string key) => BlocksByKey[key];
+    public static string GetKey(Type blockType) => KeysByType[blockType];
+    public static string GetKey<TBlock>() where TBlock : ContentBlock => GetKey(typeof(TBlock));
 
     internal static void Clear()
     {
-        BlocksByType.Clear();
-        BlocksByKey.Clear();
+        TypesByKey.Clear();
+        KeysByType.Clear();
     }
 }
-
-// TODO: In .NET 9 we can use this with https://github.com/dotnet/runtime/issues/72604
