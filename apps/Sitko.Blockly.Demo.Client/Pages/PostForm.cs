@@ -5,6 +5,8 @@ using Sitko.Blockly.Data.Entities;
 using Sitko.Blockly.Validation;
 using Sitko.Core.Blazor.MudBlazorComponents;
 using Sitko.Core.Repository;
+using Sitko.Core.Storage;
+using Sitko.EditorJS.Validation;
 
 namespace Sitko.Blockly.Demo.Client.Pages;
 
@@ -20,6 +22,9 @@ public class PostForm : BaseMudRepositoryForm<Post, Guid, IRepository<Post, Guid
 public class PostFormValidator : AbstractBlocklyFormValidator<Post>
 {
     public PostFormValidator(IEnumerable<IBlockDescriptor> blockDescriptors,
-        IEnumerable<IBlockValidator> validators) : base(blockDescriptors, validators) =>
+        IEnumerable<IBlockValidator> validators) : base(blockDescriptors, validators)
+    {
         RuleFor(f => f.Title).NotEmpty();
+        RuleFor(f => f.EditorJSBlocks).SetValidator(new EditorJSDataValidator<StorageItem>());
+    }
 }

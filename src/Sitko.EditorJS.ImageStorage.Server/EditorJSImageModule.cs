@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
+using Microsoft.Extensions.Logging;
 using Sitko.Core.App;
 using Sitko.Core.App.Web;
 using Sitko.Core.Storage;
@@ -18,24 +19,45 @@ public class EditorJSImageModule<TStorageOptions> : BaseApplicationModule<Editor
         IEndpointRouteBuilder endpoints)
     {
         var options = GetOptions(appBuilder.ApplicationServices);
-        endpoints.MapPost(options.UploadFileRoute, async (IFormFile image, IStorage<TStorageOptions> storage) =>
-        {
-            try
+        endpoints.MapPost(options.UploadFileRoute,
+            async (IFormFile image, IStorage<TStorageOptions> storage,
+                ILogger<EditorJSImageModule<TStorageOptions>> logger) =>
             {
-                var item = await storage.SaveAsync(image.OpenReadStream(), image.FileName, "/");
-                return ImageUploadResult.Ok(
-                    new ImageBlockDataFile<StorageItem> { Url = storage.PublicUri(item).ToString(), FileName = item.FileName, Data = item });
-            }
-            catch (Exception ex)
-            {
-                return ImageUploadResult.Failed();
-            }
-        });
+                // ponytail: ContentType is client-supplied and can be spoofed. Good enough to reject
+                // obviously-wrong uploads without adding a magic-byte sniffing dependency; add one if
+                // this endpoint ever needs to resist a deliberately malicious client.
+                if (string.IsNullOrEmpty(image.ContentType) ||
+                    !image.ContentType.StartsWith("image/", StringComparison.OrdinalIgnoreCase))
+                {
+                    return ImageUploadResult.Failed();
+                }
+
+                if (image.Length > options.MaxFileSize)
+                {
+                    return ImageUploadResult.Failed();
+                }
+
+                try
+                {
+                    var item = await storage.SaveAsync(image.OpenReadStream(), image.FileName, options.UploadPath);
+                    return ImageUploadResult.Ok(
+                        new ImageBlockDataFile<StorageItem>
+                        {
+                            Url = storage.PublicUri(item).ToString(), FileName = item.FileName, Data = item
+                        });
+                }
+                catch (Exception ex)
+                {
+                    logger.LogError(ex, "Failed to upload image {FileName}", image.FileName);
+                    return ImageUploadResult.Failed();
+                }
+            });
     }
 }
 
 public class EditorJSImageModuleOptions<TStorageOptions> : BaseModuleOptions where TStorageOptions : StorageOptions
 {
     public string UploadFileRoute { get; set; } = "/upload/file";
-    public string UploadFileByUrlRoute { get; set; } = "/upload/url";
+    public string UploadPath { get; set; } = "/";
+    public long MaxFileSize { get; set; } = 10 * 1024 * 1024;
 }
