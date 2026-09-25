@@ -6,11 +6,13 @@
             <ol style="list-style-type:@Meta.CounterType;" start="@Meta.Start">
                 @foreach (var item in Items)
                 {
-                    <li>@Html.Sanitize(item.Content)</li>
-                    if (item.Items.Length > 0)
-                    {
-                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
-                    }
+                    <li>
+                        @Html.Sanitize(item.Content)
+                        @if (item.Items.Length > 0)
+                        {
+                            <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
+                        }
+                    </li>
                 }
             </ol>
             break;
@@ -18,14 +20,16 @@
             <ul style="list-style-type: none">
                 @foreach (var item in Items)
                 {
-                    <li style="display:flex;align-items:center;gap:4px;">
-                        <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true"/>
-                        <span>@Html.Sanitize(item.Content)</span>
+                    <li>
+                        <div style="display:flex;align-items:center;gap:4px;">
+                            <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true"/>
+                            <span>@Html.Sanitize(item.Content)</span>
+                        </div>
+                        @if (item.Items.Length > 0)
+                        {
+                            <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
+                        }
                     </li>
-                    if (item.Items.Length > 0)
-                    {
-                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
-                    }
                 }
             </ul>
             break;
@@ -33,11 +37,13 @@
             <ul>
                 @foreach (var item in Items)
                 {
-                    <li>@Html.Sanitize(item.Content)</li>
-                    if (item.Items.Length > 0)
-                    {
-                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
-                    }
+                    <li>
+                        @Html.Sanitize(item.Content)
+                        @if (item.Items.Length > 0)
+                        {
+                            <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
+                        }
+                    </li>
                 }
             </ul>
             break;
