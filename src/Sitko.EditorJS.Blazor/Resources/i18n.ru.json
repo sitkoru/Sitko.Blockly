@@ -28,6 +28,9 @@
     "List": "Список",
     "Quote": "Цитата",
     "Table": "Таблица",
+    "Unordered List": "Маркированный список",
+    "Ordered List": "Нумерованный список",
+    "Checklist": "Чек-лист",
     "Image": "Изображение",
     "Gallery": "Галерея",
     "Bold": "Жирный",
@@ -40,6 +43,11 @@
   "tools": {
     "link": {
       "Add a link": "Вставьте ссылку"
+    },
+    "list": {
+      "Ordered": "Нумерованный",
+      "Unordered": "Маркированный",
+      "Checklist": "Чек-лист"
     },
     "stub": {
       "The block can not be displayed correctly.": "Блок не может быть отображён"
