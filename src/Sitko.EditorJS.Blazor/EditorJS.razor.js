@@ -32,7 +32,20 @@ if (!window.SitkoEditorJS) {
         if (config.endpoints) {
           config.additionalRequestHeaders = {RequestVerificationToken: antiForgeryToken};
         }
-        editorConfig.tools[tool.key] = {class: window[tool.className], config: config};
+        let toolClass = window[tool.className];
+        if (tool.className === 'SimpleImage') {
+          toolClass = class extends toolClass {
+            constructor(options) {
+              const blocks = options.api.blocks;
+              blocks.stretchBlock = (index, status = true) => {
+                const block = blocks.getBlockByIndex(index);
+                if (block) block.stretched = status;
+              };
+              super(options);
+            }
+          };
+        }
+        editorConfig.tools[tool.key] = {class: toolClass, config: config};
       }
       window.SitkoEditorJS.editors[id] = new EditorJS(editorConfig);
     },
