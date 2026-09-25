@@ -58,16 +58,25 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="TextIsRequired" xml:space="preserve">
-    <value>Text is required</value>
+  <data name="ParagraphTextIsRequired" xml:space="preserve">
+    <value>Enter the paragraph text.</value>
   </data>
-  <data name="ChooseMorePicture" xml:space="preserve">
-    <value>Choose at least 1 picture</value>
+  <data name="HeaderTextIsRequired" xml:space="preserve">
+    <value>Enter the heading text.</value>
   </data>
-  <data name="ChoosePicture" xml:space="preserve">
-    <value>Choose a picture</value>
+  <data name="QuoteTextIsRequired" xml:space="preserve">
+    <value>Enter the quote text.</value>
   </data>
-  <data name="ContentIsRequired" xml:space="preserve">
-    <value>Content is required</value>
+  <data name="ListItemsAreRequired" xml:space="preserve">
+    <value>Add at least one item to the list.</value>
+  </data>
+  <data name="TableRowsAreRequired" xml:space="preserve">
+    <value>Add at least one row to the table.</value>
+  </data>
+  <data name="ImageIsRequired" xml:space="preserve">
+    <value>Choose an image for this block.</value>
+  </data>
+  <data name="GalleryImageIsRequired" xml:space="preserve">
+    <value>Add at least one image to the gallery.</value>
   </data>
 </root>

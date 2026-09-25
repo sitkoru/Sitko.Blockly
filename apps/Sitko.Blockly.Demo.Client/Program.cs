@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Sitko.Blockly.Demo.Client;
 using Sitko.Blockly.Demo.Client.Data.Repositories;
+using Sitko.Blockly.Demo.Client.EditorJS;
 using Sitko.Core.App.Localization;
 using Sitko.Core.Blazor.MudBlazorComponents;
 using Sitko.Core.Blazor.Wasm;
@@ -9,6 +10,7 @@ using Sitko.Core.Repository.Remote.Wasm;
 using Sitko.Core.Storage;
 using Sitko.Core.Storage.Remote;
 using Sitko.EditorJS.MudBlazor;
+using Sitko.EditorJS.Blazor.Display;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 
@@ -33,7 +35,10 @@ builder
         context.Configuration.Bind(context.IsDevelopment() ? "HttpRoutes:Development" : "HttpRoutes:Production");
     });
 
-builder.Services.AddEditorJSMudBlazor<StorageItem>();
+builder.Services.AddEditorJSMudBlazor<StorageItem>()
+    .AddBlock<DemoCustomBlock, DemoCustomBlockOptions>();
+builder.Services.Configure<EditorJSDisplayOptions>(options =>
+    options.Components[typeof(DemoCustomBlock)] = typeof(DemoCustomBlockComponent));
 // builder.Services.AddEditorJSBlocks();
 
 builder.ConfigureLocalization("ru-RU");

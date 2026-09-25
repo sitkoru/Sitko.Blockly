@@ -58,16 +58,25 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="TextIsRequired" xml:space="preserve">
-    <value>Укажите текст</value>
+  <data name="ParagraphTextIsRequired" xml:space="preserve">
+    <value>Введите текст параграфа.</value>
   </data>
-  <data name="ChooseMorePicture" xml:space="preserve">
-    <value>Выберите хотя бы 1 картинку</value>
+  <data name="HeaderTextIsRequired" xml:space="preserve">
+    <value>Введите текст заголовка.</value>
   </data>
-  <data name="ChoosePicture" xml:space="preserve">
-    <value>Выберите картинку</value>
+  <data name="QuoteTextIsRequired" xml:space="preserve">
+    <value>Введите текст цитаты.</value>
   </data>
-  <data name="ContentIsRequired" xml:space="preserve">
-    <value>Необходим контент</value>
+  <data name="ListItemsAreRequired" xml:space="preserve">
+    <value>Добавьте хотя бы один пункт в список.</value>
+  </data>
+  <data name="TableRowsAreRequired" xml:space="preserve">
+    <value>Добавьте хотя бы одну строку в таблицу.</value>
+  </data>
+  <data name="ImageIsRequired" xml:space="preserve">
+    <value>Выберите изображение для блока.</value>
+  </data>
+  <data name="GalleryImageIsRequired" xml:space="preserve">
+    <value>Добавьте хотя бы одно изображение в галерею.</value>
   </data>
 </root>

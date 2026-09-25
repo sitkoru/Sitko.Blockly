@@ -8,7 +8,18 @@
     @* <MudBlocklyForm @bind-Value="context.Entity.Blocks" Options="blocksOptions"></MudBlocklyForm> *@
     @* <MudBlocklyForm Label="Secondary blocks" @bind-Value="context.Entity.SecondaryBlocks" Options="secondaryBlocksOptions"></MudBlocklyForm> *@
     <EditorJS @bind-Value="context.Entity.EditorJSBlocks"/>
-    <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!context.Form.CanSave())" OnClick="@context.Form.SaveEntityAsync">Save</MudButton>
+    @if (showValidationErrors && context.Form.Errors.Length > 0)
+    {
+        <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
+            <ul>
+                @foreach (var error in context.Form.Errors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </MudAlert>
+    }
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(!context.Form.CanSave())" OnClick="@(() => SaveAsync(context.Form.SaveEntityAsync))">Save</MudButton>
     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Disabled="@(!context.Form.HasChanges)" OnClick="@context.Form.ResetAsync">Reset</MudButton>
 </PostForm>
 
@@ -16,6 +27,13 @@
 @code {
 
     [Parameter] public Guid PostId { get; set; }
+    private bool showValidationErrors;
+
+    private async Task SaveAsync(Func<Task> save)
+    {
+        showValidationErrors = true;
+        await save();
+    }
 
     private Task GoToPost(Post post)
     {
