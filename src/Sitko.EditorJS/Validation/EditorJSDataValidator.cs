@@ -17,31 +17,31 @@ public class EditorJSDataValidator<TImageData> : AbstractValidator<EditorJSData>
         RuleForEach(data => data.Blocks).SetInheritanceValidator(v => v
             .Add(new InlineValidator<ParagraphBlock>
             {
-                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T(ValidatorConst.TextIsRequired))
+                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T("Text is required"))
             })
             .Add(new InlineValidator<HeaderBlock>
             {
-                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T(ValidatorConst.TextIsRequired))
+                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T("Text is required"))
             })
             .Add(new InlineValidator<QuoteBlock>
             {
-                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T(ValidatorConst.TextIsRequired))
+                i => i.RuleFor(b => b.Data.Text).NotEmpty().WithMessage(_ => T("Text is required"))
             })
             .Add(new InlineValidator<ListBlock>
             {
-                i => i.RuleFor(b => b.Data.Items).NotEmpty().WithMessage(_ => T(ValidatorConst.ContentIsRequired))
+                i => i.RuleFor(b => b.Data.Items).NotEmpty().WithMessage(_ => T("Content is required"))
             })
             .Add(new InlineValidator<TableBlock>
             {
-                i => i.RuleFor(b => b.Data.Content).NotEmpty().WithMessage(_ => T(ValidatorConst.ContentIsRequired))
+                i => i.RuleFor(b => b.Data.Content).NotEmpty().WithMessage(_ => T("Content is required"))
             })
             .Add(new InlineValidator<ImageBlock<TImageData>>
             {
-                i => i.RuleFor(b => b.Data.File.Url).NotEmpty().WithMessage(_ => T(ValidatorConst.ChoosePicture))
+                i => i.RuleFor(b => b.Data.File.Url).NotEmpty().WithMessage(_ => T("Choose picture"))
             })
             .Add(new InlineValidator<GalleryBlock<TImageData>>
             {
-                i => i.RuleFor(b => b.Data.Files).NotEmpty().WithMessage(_ => T(ValidatorConst.ChooseMorePicture))
+                i => i.RuleFor(b => b.Data.Files).NotEmpty().WithMessage(_ => T("Choose more pictures"))
             }));
 
     private static string T(string key) => EditorJSResources.T(key);
