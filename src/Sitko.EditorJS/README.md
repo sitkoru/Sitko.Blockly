@@ -16,6 +16,10 @@ Packages:
 builder.Services.AddEditorJSMudBlazor<StorageItem>();
 ```
 
+Using the `<EditorJS>` input component without the MudBlazor display package? Call
+`builder.Services.AddEditorJSBlazor()` yourself first - it registers the `IScriptInjector` the component
+depends on, which `AddEditorJSMudBlazor` otherwise pulls in for you.
+
 `AddDefaultBlocks<TImageData>()` (called internally by `AddEditorJSMudBlazor`) must run in **every**
 process that reads `EditorJSData` from storage - not just the one rendering the editor. A block type
 whose `[ContentBlock("key")]` was never registered deserializes as `UnknownBlock` instead of its real
@@ -57,6 +61,18 @@ subclassing it:
 
 ```csharp
 RuleFor(post => post.EditorJSBlocks).SetValidator(new EditorJSDataValidator<StorageItem>());
+```
+
+## Image uploads
+
+`AddEditorJSImage<TStorageOptions>` maps an anonymous upload endpoint - it has no built-in
+authorization, so add your own before exposing it:
+
+```csharp
+builder.AddEditorJSImage<StorageItem>(options =>
+{
+    options.ConfigureEndpoint = route => route.RequireAuthorization();
+});
 ```
 
 ## Localization

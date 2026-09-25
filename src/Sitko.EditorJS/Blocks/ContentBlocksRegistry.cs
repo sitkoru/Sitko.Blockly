@@ -13,20 +13,23 @@ public static class ContentBlocksRegistry
             return;
         }
 
-        var attribute = typeof(TBlock).GetCustomAttributes(typeof(ContentBlockAttribute), false)
-                            .OfType<ContentBlockAttribute>().FirstOrDefault() ??
-                        throw new InvalidOperationException(
-                            $"Class {typeof(TBlock)} should have {typeof(ContentBlockAttribute)} attribute");
+        var key = GetAttributeKey<TBlock>();
 
-        if (TypesByKey.TryGetValue(attribute.Key, out var existingType))
+        if (TypesByKey.TryGetValue(key, out var existingType))
         {
             throw new InvalidOperationException(
-                $"Block with key '{attribute.Key}' already registered: {existingType}");
+                $"Block with key '{key}' already registered: {existingType}");
         }
 
-        TypesByKey[attribute.Key] = typeof(TBlock);
-        KeysByType[typeof(TBlock)] = attribute.Key;
+        TypesByKey[key] = typeof(TBlock);
+        KeysByType[typeof(TBlock)] = key;
     }
+
+    internal static string GetAttributeKey<TBlock>() where TBlock : ContentBlock =>
+        typeof(TBlock).GetCustomAttributes(typeof(ContentBlockAttribute), false)
+            .OfType<ContentBlockAttribute>().FirstOrDefault()?.Key ??
+        throw new InvalidOperationException(
+            $"Class {typeof(TBlock)} should have {typeof(ContentBlockAttribute)} attribute");
 
     public static bool TryGetType(string key, out Type type) => TypesByKey.TryGetValue(key, out type!);
     public static bool TryGetKey(Type blockType, out string key) => KeysByType.TryGetValue(blockType, out key!);

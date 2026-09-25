@@ -1,6 +1,6 @@
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
-using Sitko.Blazor.ScriptInjector;
+using Sitko.EditorJS.Blazor;
 using Sitko.EditorJS.Blazor.Display;
 using Sitko.EditorJS.Blocks.Gallery;
 using Sitko.EditorJS.Blocks.Header;
@@ -22,7 +22,7 @@ public static class ApplicationExtension
     public static IEditorJSBuilder AddEditorJSMudBlazor<TImageData>(this IServiceCollection serviceCollection)
         where TImageData : class, new()
     {
-        serviceCollection.AddScriptInjector();
+        serviceCollection.AddEditorJSBlazor();
         serviceCollection.Configure<EditorJSDisplayOptions>(options =>
         {
             options.Components[typeof(HeaderBlock)] = typeof(MudHeaderBlockComponent);

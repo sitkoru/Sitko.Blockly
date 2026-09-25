@@ -15,6 +15,7 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 {
     private DotNetObjectReference<EditorJS>? instance;
     private EditorJSData? lastSentData;
+    private bool initialized;
 
     [Inject] protected AntiforgeryStateProvider AntiForgery { get; set; } = null!;
     [Inject] protected IScriptInjector ScriptInjector { get; set; } = null!;
@@ -27,7 +28,12 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         GC.SuppressFinalize(this);
-        instance?.Dispose();
+        if (instance is null)
+        {
+            return;
+        }
+
+        instance.Dispose();
         try
         {
             await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.destroy", Id.ToString());
@@ -35,15 +41,20 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         catch (JSDisconnectedException)
         {
         }
+        catch (InvalidOperationException)
+        {
+            // JS interop isn't available yet (e.g. disposed during static/prerendered SSR)
+        }
     }
 
     protected override async Task OnParametersSetAsync()
     {
         await base.OnParametersSetAsync();
-        if (instance is not null && !ReferenceEquals(CurrentValue, lastSentData))
+        if (initialized && !ReferenceEquals(CurrentValue, lastSentData))
         {
             lastSentData = CurrentValue;
-            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.render", Id.ToString(), CurrentValue);
+            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.render", Id.ToString(),
+                CurrentValue ?? new EditorJSData());
         }
     }
 
@@ -75,7 +86,16 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         lastSentData = CurrentValue;
         var toolsPayload = Tools.Select(tool => new { tool.Key, tool.ClassName, tool.Config });
         await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.init", cancellationToken, Id.ToString(), instance,
-            CurrentValue, toolsPayload, GetI18n(), AntiForgery.GetAntiforgeryToken()?.Value);
+            CurrentValue ?? new EditorJSData(), toolsPayload, GetI18n(), AntiForgery.GetAntiforgeryToken()?.Value);
+        initialized = true;
+
+        // catch up on a parameter change OnParametersSetAsync skipped while initialized was still false
+        if (!ReferenceEquals(CurrentValue, lastSentData))
+        {
+            lastSentData = CurrentValue;
+            await JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.render", Id.ToString(),
+                CurrentValue ?? new EditorJSData());
+        }
     }
 
     private static JsonElement? GetI18n()

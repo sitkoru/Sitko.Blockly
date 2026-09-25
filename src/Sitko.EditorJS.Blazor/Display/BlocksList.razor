@@ -5,7 +5,7 @@
 {
     if (DisplayOptions.Value.Components.TryGetValue(block.GetType(), out var component))
     {
-        <div class="@GetCssClass(block)" @key="block.Id">
+        <div class="@GetCssClass(block)" @key="block">
             <DynamicComponent Type="component" Parameters="@GetParameters(block)"/>
         </div>
     }

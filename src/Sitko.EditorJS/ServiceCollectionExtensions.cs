@@ -25,9 +25,9 @@ public static class ServiceCollectionExtensions
 
     public static IEditorJSBuilder AddDefaultBlocks<TImageData>(this IEditorJSBuilder builder)
         where TImageData : class, new() =>
-         builder.AddBlock<StrikethroughBlock, StrikethroughBlockOptions>()
-            .AddBlock<MarkerBlock, MarkerBlockOptions>()
-            .AddBlock<UnderlineBlock, UnderlineBlockOptions>()
+         builder.AddInlineTool<StrikethroughBlock, StrikethroughBlockOptions>()
+            .AddInlineTool<MarkerBlock, MarkerBlockOptions>()
+            .AddInlineTool<UnderlineBlock, UnderlineBlockOptions>()
             .AddBlock<QuoteBlock, QuoteBlockOptions>()
             .AddBlock<TableBlock, TableBlockOptions>()
             .AddBlock<ListBlock, ListBlockOptions>()

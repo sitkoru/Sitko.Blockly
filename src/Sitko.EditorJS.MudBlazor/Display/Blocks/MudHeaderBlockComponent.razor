@@ -2,7 +2,7 @@
 @using Sitko.EditorJS.Blocks.Header
 @inherits BlockComponent<HeaderBlock>
 
-<MudText Typo="@GetTypo()">@Block.Data.Text</MudText>
+<MudText Typo="@GetTypo()">@Html.Sanitize(Block.Data.Text)</MudText>
 
 @code {
     private Typo GetTypo() => Block.Data.Level is >= 1 and <= 6 ? Enum.Parse<Typo>($"h{Block.Data.Level}") : Typo.h2;

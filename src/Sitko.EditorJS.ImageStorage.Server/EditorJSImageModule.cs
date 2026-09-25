@@ -22,7 +22,7 @@ public class EditorJSImageModule<TStorageOptions> : BaseApplicationModule<Editor
         IEndpointRouteBuilder endpoints)
     {
         var options = GetOptions(appBuilder.ApplicationServices);
-        endpoints.MapPost(options.UploadFileRoute,
+        var route = endpoints.MapPost(options.UploadFileRoute,
             async (IFormFile image, IStorage<TStorageOptions> storage,
                 ILogger<EditorJSImageModule<TStorageOptions>> logger) =>
             {
@@ -46,6 +46,7 @@ public class EditorJSImageModule<TStorageOptions> : BaseApplicationModule<Editor
                     return ImageUploadResult.Failed();
                 }
             });
+        options.ConfigureEndpoint?.Invoke(route);
     }
 
     // ponytail: ContentType is client-supplied and can be spoofed. Good enough to reject
@@ -63,4 +64,8 @@ public class EditorJSImageModuleOptions<TStorageOptions> : BaseModuleOptions whe
     public string UploadFileRoute { get; set; } = "/upload/file";
     public string UploadPath { get; set; } = "/";
     public long MaxFileSize { get; set; } = 10 * 1024 * 1024;
+
+    // Unauthenticated by default. Set this to lock the upload endpoint down, e.g.
+    // ConfigureEndpoint = route => route.RequireAuthorization();
+    public Action<RouteHandlerBuilder>? ConfigureEndpoint { get; set; }
 }

@@ -1,19 +1,15 @@
 ﻿@using global::MudBlazor
 <div style="margin-left: 20px">
-    @{
-        var counterType = Items.FirstOrDefault()?.ItemMeta.CounterType ?? "numeric";
-        var start = Items.FirstOrDefault()?.ItemMeta.Start ?? 1;
-    }
     @switch (Style)
     {
         case "ordered":
-            <ol style="list-style-type:@counterType;" start="@start">
+            <ol style="list-style-type:@Meta.CounterType;" start="@Meta.Start">
                 @foreach (var item in Items)
                 {
                     <li>@Html.Sanitize(item.Content)</li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style"/>
+                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
                     }
                 }
             </ol>
@@ -22,12 +18,13 @@
             <ul style="list-style-type: none">
                 @foreach (var item in Items)
                 {
-                    <li>
-                        <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true" Label="@item.Content" LabelPlacement="Placement.Right"/>
+                    <li style="display:flex;align-items:center;gap:4px;">
+                        <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true"/>
+                        <span>@Html.Sanitize(item.Content)</span>
                     </li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style"/>
+                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
                     }
                 }
             </ul>
@@ -39,7 +36,7 @@
                     <li>@Html.Sanitize(item.Content)</li>
                     if (item.Items.Length > 0)
                     {
-                        <ListComponent Items="item.Items" Style="@Style"/>
+                        <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
                     }
                 }
             </ul>

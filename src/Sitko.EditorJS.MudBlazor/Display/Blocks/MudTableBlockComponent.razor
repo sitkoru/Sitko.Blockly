@@ -3,39 +3,22 @@
 
 @if (Block.Data.Content != null)
 {
-    <MudTable Items="Block.Data.Content">
+    var rows = Block.Data.WithHeadings ? Block.Data.Content.Skip(1) : Block.Data.Content;
+    <MudTable Items="rows">
         <HeaderContent>
             @if (Block.Data.WithHeadings)
             {
-                foreach (var items in Block.Data.Content)
+                foreach (var item in Block.Data.Content.FirstOrDefault() ?? [])
                 {
-                    foreach (var item in items)
-                    {
-                        <MudTh>@Html.Sanitize(item)</MudTh>
-                    }
-                    break;
+                    <MudTh>@Html.Sanitize(item)</MudTh>
                 }
             }
         </HeaderContent>
         <RowTemplate>
-            @if (Block.Data.WithHeadings)
+            @foreach (var item in context)
             {
-                if (Block.Data.Content[0] != context)
-                {
-                    foreach (var item in context)
-                    {
-                        <MudTd>@Html.Sanitize(item)</MudTd>
-                    }
-                }
+                <MudTd>@Html.Sanitize(item)</MudTd>
             }
-            else
-            {
-                foreach (var item in context)
-                {
-                    <MudTd>@Html.Sanitize(item)</MudTd>
-                }
-            }
-
         </RowTemplate>
     </MudTable>
 }

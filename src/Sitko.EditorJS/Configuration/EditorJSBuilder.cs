@@ -32,4 +32,21 @@ internal class EditorJSBuilder : IEditorJSBuilder
         ContentBlocksRegistry.Register<TBlock, TBlockOptions>();
         return this;
     }
+
+    public IEditorJSBuilder AddInlineTool<TTool, TToolOptions>(Action<IConfiguration, TToolOptions>? configure = null)
+        where TTool : ContentBlock where TToolOptions : class, IContentBlockOptions<TTool>
+    {
+        var key = ContentBlocksRegistry.GetAttributeKey<TTool>();
+        serviceCollection.AddOptions<TToolOptions>().PostConfigure<IConfiguration>((options,
+            configuration) =>
+        {
+            configure?.Invoke(configuration, options);
+        });
+        serviceCollection.AddSingleton(sp =>
+        {
+            var options = sp.GetRequiredService<IOptions<TToolOptions>>().Value;
+            return new EditorJSTool(key, options.ScriptUrl, options.ClassName, options.Config);
+        });
+        return this;
+    }
 }

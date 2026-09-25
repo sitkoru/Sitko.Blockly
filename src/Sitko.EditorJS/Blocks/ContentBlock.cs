@@ -5,7 +5,7 @@ using Sitko.EditorJS.Json;
 namespace Sitko.EditorJS.Blocks;
 
 [JsonConverter(typeof(ContentBlockConverter))]
-public record ContentBlock
+public abstract record ContentBlock
 {
     [JsonPropertyName("id")] public required string Id { get; init; } = "";
 
