@@ -16,6 +16,10 @@ jobs:
       ANTDESIGN_PROJECT: Sitko.Blockly.AntDesign
       MUDBLAZOR_PROJECT: Sitko.Blockly.AntDesign
       EF_PROJECT: Sitko.Blockly.EntityFrameworkCore
+      EDITORJS_PROJECT: Sitko.EditorJS
+      EDITORJS_BLAZOR_PROJECT: Sitko.EditorJS.Blazor
+      EDITORJS_MUDBLAZOR_PROJECT: Sitko.EditorJS.MudBlazor
+      EDITORJS_IMAGE_STORAGE_SERVER_PROJECT: Sitko.EditorJS.ImageStorage.Server
       TESTS_PROJECT_MAIN: Sitko.Blockly.Tests
       TESTS_PROJECT_PARSER: Sitko.Blockly.HtmlParser.Tests
     steps:
@@ -44,6 +48,14 @@ jobs:
         run: dotnet pack -c Release src/${{ env.MUDBLAZOR_PROJECT }}
       - name: Create ef package
         run: dotnet pack -c Release src/${{ env.EF_PROJECT }}
+      - name: Create EditorJS package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_PROJECT }}
+      - name: Create EditorJS Blazor package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_BLAZOR_PROJECT }}
+      - name: Create EditorJS MudBlazor package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}
+      - name: Create EditorJS image storage server package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}
       - name: Run main tests
         run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_MAIN }}/${{ env.TESTS_PROJECT_MAIN }}.csproj
       - name: Run html parser tests

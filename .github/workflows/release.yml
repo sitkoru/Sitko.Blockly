@@ -12,6 +12,10 @@ jobs:
     env:
       PROJECT: Sitko.Blockly
       BLAZOR_PROJECT: Sitko.Blockly.Blazor
+      EDITORJS_PROJECT: Sitko.EditorJS
+      EDITORJS_BLAZOR_PROJECT: Sitko.EditorJS.Blazor
+      EDITORJS_MUDBLAZOR_PROJECT: Sitko.EditorJS.MudBlazor
+      EDITORJS_IMAGE_STORAGE_SERVER_PROJECT: Sitko.EditorJS.ImageStorage.Server
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -74,6 +78,34 @@ jobs:
         with:
           version: ${{ steps.prep.outputs.version }}
           project_path: src/Sitko.Blockly.HtmlParser/Sitko.Blockly.HtmlParser.csproj
+          nuget_host: https://api.nuget.org/v3/index.json
+          nuget_token: ${{ secrets.NUGET_API_KEY }}
+      - name: Publish EditorJS library
+        uses: sitkoru/nuget-release-action@v1
+        with:
+          version: ${{ steps.prep.outputs.version }}
+          project_path: src/${{ env.EDITORJS_PROJECT }}/${{ env.EDITORJS_PROJECT }}.csproj
+          nuget_host: https://api.nuget.org/v3/index.json
+          nuget_token: ${{ secrets.NUGET_API_KEY }}
+      - name: Publish EditorJS Blazor library
+        uses: sitkoru/nuget-release-action@v1
+        with:
+          version: ${{ steps.prep.outputs.version }}
+          project_path: src/${{ env.EDITORJS_BLAZOR_PROJECT }}/${{ env.EDITORJS_BLAZOR_PROJECT }}.csproj
+          nuget_host: https://api.nuget.org/v3/index.json
+          nuget_token: ${{ secrets.NUGET_API_KEY }}
+      - name: Publish EditorJS MudBlazor library
+        uses: sitkoru/nuget-release-action@v1
+        with:
+          version: ${{ steps.prep.outputs.version }}
+          project_path: src/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}.csproj
+          nuget_host: https://api.nuget.org/v3/index.json
+          nuget_token: ${{ secrets.NUGET_API_KEY }}
+      - name: Publish EditorJS image storage server library
+        uses: sitkoru/nuget-release-action@v1
+        with:
+          version: ${{ steps.prep.outputs.version }}
+          project_path: src/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}.csproj
           nuget_host: https://api.nuget.org/v3/index.json
           nuget_token: ${{ secrets.NUGET_API_KEY }}
 
