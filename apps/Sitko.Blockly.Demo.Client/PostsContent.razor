@@ -1,0 +1,29 @@
+@using Sitko.Blockly.Data.Entities
+@using Sitko.Core.Repository
+@using Sitko.EditorJS.Blazor.Display
+@inject IRepository<Post, Guid> Repository
+
+@foreach (var post in posts)
+{
+    <MudCard>
+        <MudCardHeader>
+            <MudText Typo="Typo.h6">@post.Title</MudText>
+        </MudCardHeader>
+        <MudCardActions>
+            <MudButton Href="@($"/Posts/{post.Id}/Edit")" Variant="Variant.Text" Color="Color.Primary">Edit</MudButton>
+        </MudCardActions>
+        <MudCardContent>
+            <BlocksList Blocks="post.EditorJSBlocks.Blocks"/>
+        </MudCardContent>
+    </MudCard>
+}
+
+@code {
+    private Post[] posts = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var result = await Repository.GetAllAsync();
+        posts = result.items;
+    }
+}
