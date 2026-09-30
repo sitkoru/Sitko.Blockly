@@ -4,7 +4,8 @@
 @if (Block.Data.Content != null)
 {
     var rows = Block.Data.WithHeadings ? Block.Data.Content.Skip(1) : Block.Data.Content;
-    <MudTable Items="rows">
+    var tableWidth = Block.Data.Stretched ? "100%" : "max-content";
+    <MudTable Items="rows" Style="@($"width:{tableWidth};max-width:100%;margin-bottom:16px;")">
         <HeaderContent>
             @if (Block.Data.WithHeadings)
             {
