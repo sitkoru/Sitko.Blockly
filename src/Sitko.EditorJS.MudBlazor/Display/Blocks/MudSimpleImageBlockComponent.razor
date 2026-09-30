@@ -1,8 +1,8 @@
 @using Sitko.EditorJS.Blocks.SimpleImage
 @inherits BlockComponent<SimpleImageBlock>
 
-<div class="single-image">
-    <img src="@Block.Data.Url" alt="@Block.Data.Caption"/>
+<div class="@(Block.Data.WithBackground == true ? "single-image-with-background" : "single-image")">
+    <img class="@(Block.Data.Stretched == true ? "stretched " : "") @(Block.Data.WithBorder == true ? "with-border" : "")" src="@Block.Data.Url" alt="@Block.Data.Caption"/>
     @if (!string.IsNullOrWhiteSpace(Block.Data.Caption))
     {
         <div class="image-caption">@Html.Sanitize(Block.Data.Caption)</div>

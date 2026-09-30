@@ -9,7 +9,8 @@
 }
 
 img.stretched {
-  max-width: 100%;
+  width: 100%;
+  max-height: none;
   height: auto;
 }
 
@@ -19,5 +20,5 @@ img.with-border {
 
 img {
   max-width: 100%;
-  height: 50vh;
+  max-height: 50vh;
 }
