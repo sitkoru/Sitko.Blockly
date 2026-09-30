@@ -53,6 +53,70 @@ if (!window.SitkoEditorJS) {
             }
           };
         }
+        if (tool.className === 'ImageGallery') {
+          toolClass = class extends toolClass {
+            constructor(options) {
+              super(options);
+              this.blockApi = options.block;
+              this.data.autoCycle = options.data?.autoCycle ?? true;
+              this.data.autoCycleIntervalSeconds = options.data?.autoCycleIntervalSeconds ?? 2;
+            }
+            styleToggled(style) {
+              const previousStyle = this.data?.style;
+              super.styleToggled(style);
+              if (this.blockApi && this.data.style !== previousStyle) {
+                this.blockApi.dispatchChange();
+              }
+            }
+            renderSettings() {
+              const settings = document.createElement('div');
+              settings.append(super.renderSettings());
+
+              const autoplayLabel = document.createElement('label');
+              autoplayLabel.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px';
+              autoplayLabel.textContent = this.api.i18n.t('Autoplay');
+              const autoplay = document.createElement('input');
+              autoplay.type = 'checkbox';
+              autoplay.checked = this.data.autoCycle;
+              autoplayLabel.append(autoplay);
+
+              const intervalLabel = document.createElement('label');
+              intervalLabel.style.cssText = autoplayLabel.style.cssText;
+              intervalLabel.textContent = this.api.i18n.t('Interval (seconds)');
+              const interval = document.createElement('input');
+              interval.type = 'number';
+              interval.min = '1';
+              interval.max = '60';
+              interval.step = '1';
+              interval.style.width = '48px';
+              interval.value = String(this.data.autoCycleIntervalSeconds);
+              interval.disabled = !autoplay.checked;
+              intervalLabel.append(interval);
+
+              autoplay.addEventListener('change', () => {
+                this.data.autoCycle = autoplay.checked;
+                interval.disabled = !autoplay.checked;
+                this.blockApi.dispatchChange();
+              });
+              interval.addEventListener('change', () => {
+                const seconds = interval.valueAsNumber;
+                if (!Number.isFinite(seconds)) {
+                  interval.value = String(this.data.autoCycleIntervalSeconds);
+                  return;
+                }
+                const validSeconds = Math.min(60, Math.max(1, Math.round(seconds)));
+                interval.value = String(validSeconds);
+                if (validSeconds !== this.data.autoCycleIntervalSeconds) {
+                  this.data.autoCycleIntervalSeconds = validSeconds;
+                  this.blockApi.dispatchChange();
+                }
+              });
+
+              settings.append(autoplayLabel, intervalLabel);
+              return settings;
+            }
+          };
+        }
         editorConfig.tools[tool.key] = {class: toolClass, config: config};
       }
       window.SitkoEditorJS.editors[id] = new EditorJS(editorConfig);

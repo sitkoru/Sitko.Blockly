@@ -68,7 +68,7 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 
             var injectRequests = new List<InjectRequest>
             {
-                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js",
+                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js?v=gallery-settings-1",
                     InjectScope.Scoped),
                 ScriptInjectRequest.FromUrl("editorjs", EditorJSOptions.Value.EditorJSScriptUrl, InjectScope.Scoped)
             };

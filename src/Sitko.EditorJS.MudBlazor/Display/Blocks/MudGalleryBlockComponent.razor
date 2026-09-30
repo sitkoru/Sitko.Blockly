@@ -4,7 +4,7 @@
 
 @if (Block.Data.Style == "slider")
 {
-    <MudCarousel AutoCycle="true" AutoCycleTime="TimeSpan.FromSeconds(2)" SelectedIndex="0" ItemsSource="@(Block.Data.Files.ToList())" Style="height: min(70vh, 600px); width: 100%;">
+    <MudCarousel AutoCycle="@Block.Data.AutoCycle" AutoCycleTime="@TimeSpan.FromSeconds(Math.Clamp(Block.Data.AutoCycleIntervalSeconds, 1, 60))" SelectedIndex="0" ItemsSource="@(Block.Data.Files.ToList())" Style="height: min(70vh, 600px); width: 100%;">
         <ItemTemplate>
             <img src="@context.Url" alt="Image: @context.FileName" style="display: block; width: 100%; height: 100%; object-fit: contain;"/>
         </ItemTemplate>
@@ -22,4 +22,8 @@ else
     }
 
     <div class="clearfix"></div>
+}
+@if (!string.IsNullOrWhiteSpace(Block.Data.Caption))
+{
+    <div class="image-caption">@Html.Sanitize(Block.Data.Caption)</div>
 }
