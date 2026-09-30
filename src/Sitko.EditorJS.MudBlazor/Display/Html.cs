@@ -24,6 +24,7 @@ internal static class Html
         {
             if (e.Node is IElement { TagName: "A" } link)
             {
+                link.SetAttribute("target", "_blank");
                 link.SetAttribute("rel", "noopener noreferrer");
             }
         };

@@ -1,1 +1,36 @@
 ﻿
+::deep h1.ce-header {
+  font-size: var(--mud-typography-h1-size, 6rem);
+  font-weight: var(--mud-typography-h1-weight, 300);
+  line-height: var(--mud-typography-h1-lineheight, 1.167);
+}
+
+::deep h2.ce-header {
+  font-size: var(--mud-typography-h2-size, 3.75rem);
+  font-weight: var(--mud-typography-h2-weight, 300);
+  line-height: var(--mud-typography-h2-lineheight, 1.2);
+}
+
+::deep h3.ce-header {
+  font-size: var(--mud-typography-h3-size, 3rem);
+  font-weight: var(--mud-typography-h3-weight, 400);
+  line-height: var(--mud-typography-h3-lineheight, 1.167);
+}
+
+::deep h4.ce-header {
+  font-size: var(--mud-typography-h4-size, 2.125rem);
+  font-weight: var(--mud-typography-h4-weight, 400);
+  line-height: var(--mud-typography-h4-lineheight, 1.235);
+}
+
+::deep h5.ce-header {
+  font-size: var(--mud-typography-h5-size, 1.5rem);
+  font-weight: var(--mud-typography-h5-weight, 400);
+  line-height: var(--mud-typography-h5-lineheight, 1.334);
+}
+
+::deep h6.ce-header {
+  font-size: var(--mud-typography-h6-size, 1.25rem);
+  font-weight: var(--mud-typography-h6-weight, 500);
+  line-height: var(--mud-typography-h6-lineheight, 1.6);
+}

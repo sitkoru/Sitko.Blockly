@@ -20,9 +20,9 @@ public class HtmlTests
         Html.Sanitize(input).Value.Should().Be(expected);
 
     [Fact]
-    public void Sanitize_Link_GetsNoopenerNoreferrerRel() =>
+    public void Sanitize_Link_OpensInNewTabWithSafeRel() =>
         Html.Sanitize("<a href=\"https://example.com\">link</a>").Value.Should()
-            .Be("<a href=\"https://example.com\" rel=\"noopener noreferrer\">link</a>");
+            .Be("<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">link</a>");
 
     [Fact]
     public void Sanitize_Null_ReturnsEmpty() =>
