@@ -41,13 +41,66 @@
     "Strikethrough": "Зачёркнутый"
   },
   "tools": {
+    "header": {
+      "Heading 1": "Заголовок 1",
+      "Heading 2": "Заголовок 2",
+      "Heading 3": "Заголовок 3",
+      "Heading 4": "Заголовок 4",
+      "Heading 5": "Заголовок 5",
+      "Heading 6": "Заголовок 6"
+    },
     "link": {
       "Add a link": "Вставьте ссылку"
     },
     "list": {
       "Ordered": "Нумерованный",
       "Unordered": "Маркированный",
-      "Checklist": "Чек-лист"
+      "Checklist": "Чек-лист",
+      "Start with": "Начать с",
+      "Counter type": "Тип нумерации",
+      "Convert to...": "Преобразовать в…",
+      "Numeric": "Арабские цифры",
+      "Lower Roman": "Римские строчные",
+      "Upper Roman": "Римские прописные",
+      "Lower Alpha": "Латинские строчные",
+      "Upper Alpha": "Латинские прописные"
+    },
+    "table": {
+      "Add row above": "Добавить строку выше",
+      "Add row below": "Добавить строку ниже",
+      "Delete row": "Удалить строку",
+      "Add column to left": "Добавить столбец слева",
+      "Add column to right": "Добавить столбец справа",
+      "Delete column": "Удалить столбец",
+      "With headings": "С заголовками",
+      "Without headings": "Без заголовков",
+      "Stretch": "Растянуть"
+    },
+    "image": {
+      "With border": "С рамкой",
+      "Add Border": "Добавить рамку",
+      "Stretch image": "Растянуть изображение",
+      "Stretch Image": "Растянуть изображение",
+      "With background": "С фоном",
+      "Add Background": "Добавить фон"
+    },
+    "gallery": {
+      "Autoplay": "Автопереключение",
+      "Interval (seconds)": "Интервал (сек.)",
+      "With border": "С рамкой",
+      "Add Border": "Добавить рамку",
+      "Stretch image": "Растянуть изображение",
+      "Stretch Image": "Растянуть изображение",
+      "With background": "С фоном",
+      "Add Background": "Добавить фон"
+    },
+    "simpleImage": {
+      "With border": "С рамкой",
+      "Add Border": "Добавить рамку",
+      "Stretch image": "Растянуть изображение",
+      "Stretch Image": "Растянуть изображение",
+      "With background": "С фоном",
+      "Add Background": "Добавить фон"
     },
     "stub": {
       "The block can not be displayed correctly.": "Блок не может быть отображён"
