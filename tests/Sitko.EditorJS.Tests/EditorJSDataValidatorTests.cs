@@ -19,12 +19,9 @@ public class EditorJSDataValidatorTests
     private static bool IsValid(ContentBlock block) =>
         new EditorJSDataValidator<TestImageData>().Validate(new EditorJSData { Blocks = [block] }).IsValid;
 
-    [Theory]
-    [InlineData("", false)]
-    [InlineData("some text", true)]
-    public void Paragraph_RequiresText(string text, bool expected) =>
-        IsValid(new ParagraphBlock { Id = "1", Data = new ParagraphBlockData { Text = text } }).Should()
-            .Be(expected);
+    [Fact]
+    public void ParagraphAllowsBlankText() =>
+        IsValid(new ParagraphBlock { Id = "1", Data = new ParagraphBlockData { Text = "" } }).Should().BeTrue();
 
     [Theory]
     [InlineData("", false)]

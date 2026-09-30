@@ -3,7 +3,6 @@ using Sitko.EditorJS.Blocks.Gallery;
 using Sitko.EditorJS.Blocks.Header;
 using Sitko.EditorJS.Blocks.Image;
 using Sitko.EditorJS.Blocks.List;
-using Sitko.EditorJS.Blocks.Paragraph;
 using Sitko.EditorJS.Blocks.Quote;
 using Sitko.EditorJS.Blocks.Table;
 using Sitko.EditorJS.Data;
@@ -15,11 +14,6 @@ public class EditorJSDataValidator<TImageData> : AbstractValidator<EditorJSData>
 {
     public EditorJSDataValidator() =>
         RuleForEach(data => data.Blocks).SetInheritanceValidator(v => v
-            .Add(new InlineValidator<ParagraphBlock>
-            {
-                i => i.RuleFor(b => b.Data.Text)
-                    .NotEmpty().WithMessage(_ => T("ParagraphTextIsRequired"))
-            })
             .Add(new InlineValidator<HeaderBlock>
             {
                 i => i.RuleFor(b => b.Data.Text)

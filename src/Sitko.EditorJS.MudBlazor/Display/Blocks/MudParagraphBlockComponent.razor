@@ -1,3 +1,10 @@
 @using Sitko.EditorJS.Blocks.Paragraph
 @inherits BlockComponent<ParagraphBlock>
-@Html.Sanitize(Block.Data.Text)
+@if (string.IsNullOrWhiteSpace(Block.Data.Text))
+{
+    <br />
+}
+else
+{
+    @Html.Sanitize(Block.Data.Text)
+}
