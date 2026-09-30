@@ -17,7 +17,9 @@ if (!window.SitkoEditorJS) {
           window.SitkoEditorJS.timeouts[id] = setTimeout(function () {
             delete window.SitkoEditorJS.timeouts[id];
             window.SitkoEditorJS.editors[id].save().then(function (outputData) {
-              window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', outputData);
+              const stream = DotNet.createJSStreamReference(new Blob([JSON.stringify(outputData)]));
+              window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', stream)
+                .catch(error => console.error('EditorJS data transfer failed', error));
             }).catch(function (error) {
               console.error('EditorJS save failed', error);
             });

@@ -16,6 +16,7 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
     private DotNetObjectReference<EditorJS>? instance;
     private EditorJSData? lastSentData;
     private bool initialized;
+    private static readonly JsonSerializerOptions SaveOptions = new(JsonSerializerDefaults.Web);
 
     [Inject] protected AntiforgeryStateProvider AntiForgery { get; set; } = null!;
     [Inject] protected IScriptInjector ScriptInjector { get; set; } = null!;
@@ -109,12 +110,20 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         typeof(EditorJS).Assembly.GetManifestResourceStream($"Sitko.EditorJS.Blazor.Resources.i18n.{cultureName}.json");
 
     [JSInvokable]
-    public Task OnSave(EditorJSData data)
+    public async Task OnSave(IJSStreamReference dataStream)
     {
+        await using var reference = dataStream;
+        // ponytail: 4 MiB per edit; make this configurable if documents grow beyond that size.
+        await using var stream = await dataStream.OpenReadStreamAsync(maxAllowedSize: 4 * 1024 * 1024);
+        var data = await JsonSerializer.DeserializeAsync<EditorJSData>(stream, SaveOptions);
+        if (data is null)
+        {
+            return;
+        }
+
         lastSentData = data;
         CurrentValue = data;
         StateHasChanged();
-        return Task.CompletedTask;
     }
 
     protected override bool TryParseValueFromString(string? value, out EditorJSData result,
