@@ -4,6 +4,12 @@ if (!window.SitkoEditorJS) {
     instances: {},
     timeouts: {},
     init: function (id, instance, data, tools, i18n, antiForgeryToken) {
+      if (!document.getElementById('sitko-editorjs-table-toolbox-style')) {
+        const style = document.createElement('style');
+        style.id = 'sitko-editorjs-table-toolbox-style';
+        style.textContent = '.tc-toolbox { z-index: 10; }';
+        document.head.appendChild(style);
+      }
       window.SitkoEditorJS.instances[id] = instance;
       const editorConfig = {
         holder: id,
