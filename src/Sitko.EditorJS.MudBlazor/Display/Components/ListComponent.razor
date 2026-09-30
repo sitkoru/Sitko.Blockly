@@ -1,9 +1,8 @@
-﻿@using global::MudBlazor
-<div style="margin-left: 20px">
+﻿<div style="margin-left:@(Style == "checklist" && !Nested ? "4px" : "20px")">
     @switch (Style)
     {
         case "ordered":
-            <ol style="list-style-type:@Meta.CounterType;" start="@Meta.Start">
+            <ol class="editorjs-ordered" style="@($"list-style-type:{CounterStyle};--editorjs-counter-style:{CounterStyle}")" start="@Meta.Start">
                 @foreach (var item in Items)
                 {
                     <li>
@@ -17,17 +16,17 @@
             </ol>
             break;
         case "checklist":
-            <ul style="list-style-type: none">
+            <ul style="list-style-type:none;padding-left:0;">
                 @foreach (var item in Items)
                 {
                     <li>
-                        <div style="display:flex;align-items:center;gap:4px;">
-                            <MudCheckBox T="bool" Value="@item.ItemMeta.Checked" ReadOnly="true"/>
+                        <label style="display:flex;align-items:center;gap:4px;">
+                            <input type="checkbox" checked="@item.ItemMeta.Checked" disabled style="margin:0;" />
                             <span>@Html.Sanitize(item.Content)</span>
-                        </div>
+                        </label>
                         @if (item.Items.Length > 0)
                         {
-                            <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta"/>
+                            <ListComponent Items="item.Items" Style="@Style" Meta="NestedMeta" Nested="true"/>
                         }
                     </li>
                 }

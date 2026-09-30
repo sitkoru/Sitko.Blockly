@@ -1,0 +1,3 @@
+ol.editorjs-ordered > li::marker {
+  content: counters(list-item, ".", var(--editorjs-counter-style)) ". ";
+}
