@@ -15,7 +15,8 @@ jobs:
       EDITORJS_PROJECT: Sitko.EditorJS
       EDITORJS_BLAZOR_PROJECT: Sitko.EditorJS.Blazor
       EDITORJS_MUDBLAZOR_PROJECT: Sitko.EditorJS.MudBlazor
-      EDITORJS_IMAGE_STORAGE_SERVER_PROJECT: Sitko.EditorJS.ImageStorage.Server
+      EDITORJS_STORAGE_SERVER_PROJECT: Sitko.EditorJS.Storage.Server
+      EDITORJS_BLOCKLY_CONVERTER_PROJECT: Sitko.EditorJS.BlocklyConverter
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -101,11 +102,18 @@ jobs:
           project_path: src/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}.csproj
           nuget_host: https://api.nuget.org/v3/index.json
           nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish EditorJS image storage server library
+      - name: Publish EditorJS storage server library
         uses: sitkoru/nuget-release-action@v1
         with:
           version: ${{ steps.prep.outputs.version }}
-          project_path: src/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}.csproj
+          project_path: src/${{ env.EDITORJS_STORAGE_SERVER_PROJECT }}/${{ env.EDITORJS_STORAGE_SERVER_PROJECT }}.csproj
+          nuget_host: https://api.nuget.org/v3/index.json
+          nuget_token: ${{ secrets.NUGET_API_KEY }}
+      - name: Publish Blockly to EditorJS converter library
+        uses: sitkoru/nuget-release-action@v1
+        with:
+          version: ${{ steps.prep.outputs.version }}
+          project_path: src/${{ env.EDITORJS_BLOCKLY_CONVERTER_PROJECT }}/${{ env.EDITORJS_BLOCKLY_CONVERTER_PROJECT }}.csproj
           nuget_host: https://api.nuget.org/v3/index.json
           nuget_token: ${{ secrets.NUGET_API_KEY }}
 

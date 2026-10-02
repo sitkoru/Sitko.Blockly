@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Converts Sitko.Blockly content blocks to Sitko.EditorJS documents.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Sitko.Blockly\Sitko.Blockly.csproj" />
+    <ProjectReference Include="..\Sitko.EditorJS\Sitko.EditorJS.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

@@ -19,9 +19,11 @@ jobs:
       EDITORJS_PROJECT: Sitko.EditorJS
       EDITORJS_BLAZOR_PROJECT: Sitko.EditorJS.Blazor
       EDITORJS_MUDBLAZOR_PROJECT: Sitko.EditorJS.MudBlazor
-      EDITORJS_IMAGE_STORAGE_SERVER_PROJECT: Sitko.EditorJS.ImageStorage.Server
+      EDITORJS_STORAGE_SERVER_PROJECT: Sitko.EditorJS.Storage.Server
+      EDITORJS_BLOCKLY_CONVERTER_PROJECT: Sitko.EditorJS.BlocklyConverter
       TESTS_PROJECT_MAIN: Sitko.Blockly.Tests
       TESTS_PROJECT_PARSER: Sitko.Blockly.HtmlParser.Tests
+      TESTS_PROJECT_EDITORJS_CONVERTER: Sitko.EditorJS.BlocklyConverter.Tests
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -54,12 +56,16 @@ jobs:
         run: dotnet pack -c Release src/${{ env.EDITORJS_BLAZOR_PROJECT }}
       - name: Create EditorJS MudBlazor package
         run: dotnet pack -c Release src/${{ env.EDITORJS_MUDBLAZOR_PROJECT }}
-      - name: Create EditorJS image storage server package
-        run: dotnet pack -c Release src/${{ env.EDITORJS_IMAGE_STORAGE_SERVER_PROJECT }}
+      - name: Create EditorJS storage server package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_STORAGE_SERVER_PROJECT }}
+      - name: Create Blockly to EditorJS converter package
+        run: dotnet pack -c Release src/${{ env.EDITORJS_BLOCKLY_CONVERTER_PROJECT }}
       - name: Run main tests
         run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_MAIN }}/${{ env.TESTS_PROJECT_MAIN }}.csproj
       - name: Run html parser tests
         run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_PARSER }}/${{ env.TESTS_PROJECT_PARSER }}.csproj
+      - name: Run Blockly to EditorJS converter tests
+        run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_EDITORJS_CONVERTER }}/${{ env.TESTS_PROJECT_EDITORJS_CONVERTER }}.csproj
 
   release:
     name: Release

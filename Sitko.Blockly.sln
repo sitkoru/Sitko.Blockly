@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 16
 VisualStudioVersion = 16.6.30114.105
@@ -62,7 +62,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS", "src\Sitko
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.Tests", "tests\Sitko.EditorJS.Tests\Sitko.EditorJS.Tests.csproj", "{0C314690-0274-4840-A9CE-98C931BC7AB6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.ImageStorage.Server", "src\Sitko.EditorJS.ImageStorage.Server\Sitko.EditorJS.ImageStorage.Server.csproj", "{51A98F9F-586E-4870-ACEA-5F5CB3A7EA25}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.Storage.Server", "src\Sitko.EditorJS.Storage.Server\Sitko.EditorJS.Storage.Server.csproj", "{51A98F9F-586E-4870-ACEA-5F5CB3A7EA25}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.Blazor", "src\Sitko.EditorJS.Blazor\Sitko.EditorJS.Blazor.csproj", "{2DCE15A0-97C4-449F-BD9F-EFC123014B6D}"
 EndProject
@@ -70,7 +70,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.MudBlazor", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.MudBlazor.Tests", "tests\Sitko.EditorJS.MudBlazor.Tests\Sitko.EditorJS.MudBlazor.Tests.csproj", "{FB138123-4EE0-48FF-BD9D-07DE985A7C2F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.ImageStorage.Server.Tests", "tests\Sitko.EditorJS.ImageStorage.Server.Tests\Sitko.EditorJS.ImageStorage.Server.Tests.csproj", "{010ADE56-80A2-4792-975C-EE9A127C4710}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.Storage.Server.Tests", "tests\Sitko.EditorJS.Storage.Server.Tests\Sitko.EditorJS.Storage.Server.Tests.csproj", "{010ADE56-80A2-4792-975C-EE9A127C4710}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.BlocklyConverter", "src\Sitko.EditorJS.BlocklyConverter\Sitko.EditorJS.BlocklyConverter.csproj", "{73A378D5-D24D-4132-AACE-4E39A4AE6145}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sitko.EditorJS.BlocklyConverter.Tests", "tests\Sitko.EditorJS.BlocklyConverter.Tests\Sitko.EditorJS.BlocklyConverter.Tests.csproj", "{FC385D3F-0339-4F36-9879-087AC3CC485D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -298,6 +302,30 @@ Global
 		{010ADE56-80A2-4792-975C-EE9A127C4710}.Release|x64.Build.0 = Release|Any CPU
 		{010ADE56-80A2-4792-975C-EE9A127C4710}.Release|x86.ActiveCfg = Release|Any CPU
 		{010ADE56-80A2-4792-975C-EE9A127C4710}.Release|x86.Build.0 = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|x64.Build.0 = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Debug|x86.Build.0 = Debug|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|Any CPU.Build.0 = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|x64.ActiveCfg = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|x64.Build.0 = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|x86.ActiveCfg = Release|Any CPU
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145}.Release|x86.Build.0 = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|x64.Build.0 = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Debug|x86.Build.0 = Debug|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|x64.ActiveCfg = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|x64.Build.0 = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|x86.ActiveCfg = Release|Any CPU
+		{FC385D3F-0339-4F36-9879-087AC3CC485D}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -322,5 +350,7 @@ Global
 		{3BADFF51-94EE-4C1F-868E-25503556E95C} = {DA312F56-FDB4-4853-A7A1-A8B2527399FC}
 		{FB138123-4EE0-48FF-BD9D-07DE985A7C2F} = {BE2C5E4A-BFBD-4645-AE0A-8B57A9EC1CB2}
 		{010ADE56-80A2-4792-975C-EE9A127C4710} = {BE2C5E4A-BFBD-4645-AE0A-8B57A9EC1CB2}
+		{73A378D5-D24D-4132-AACE-4E39A4AE6145} = {DA312F56-FDB4-4853-A7A1-A8B2527399FC}
+		{FC385D3F-0339-4F36-9879-087AC3CC485D} = {BE2C5E4A-BFBD-4645-AE0A-8B57A9EC1CB2}
 	EndGlobalSection
 EndGlobal
