@@ -38,9 +38,22 @@
     "Link": "Ссылка",
     "Marker": "Маркер",
     "Underline": "Подчёркнутый",
-    "Strikethrough": "Зачёркнутый"
+    "Strikethrough": "Зачёркнутый",
+    "Cut": "Разделитель",
+    "Files": "Файлы",
+    "Iframe": "Встраиваемая страница",
+    "YouTube": "YouTube",
+    "Twitter": "Twitter",
+    "Twitch": "Twitch"
   },
   "tools": {
+    "cut": {"Button text": "Текст кнопки"},
+    "files": {"Add file": "Добавить файл", "Remove file": "Удалить файл", "Upload failed": "Не удалось загрузить файл"},
+    "iframe": {"Source URL": "Адрес страницы"},
+    "youtube": {"YouTube ID": "ID видео YouTube"},
+    "twitter": {"Tweet ID": "ID записи", "Tweet author": "Автор записи"},
+    "twitch": {"Video ID": "ID видео", "Channel ID": "ID канала", "Collection ID": "ID коллекции"},
+    "quote": {"Quote link": "Ссылка цитаты", "Quote picture": "Изображение цитаты", "Choose picture": "Выбрать изображение", "Remove picture": "Удалить изображение", "Upload failed": "Не удалось загрузить изображение", "Align Left": "По левому краю", "Align Center": "По центру"},
     "header": {
       "Heading 1": "Заголовок 1",
       "Heading 2": "Заголовок 2",
@@ -107,6 +120,11 @@
     }
   },
   "blockTunes": {
+    "visibility": {
+      "Hide block": "Скрыть блок",
+      "Show block": "Показать блок",
+      "Hidden block": "Скрыт"
+    },
     "delete": {
       "Delete": "Удалить"
     },

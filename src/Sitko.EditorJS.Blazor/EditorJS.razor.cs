@@ -44,7 +44,6 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         }
         catch (InvalidOperationException)
         {
-            // JS interop isn't available yet (e.g. disposed during static/prerendered SSR)
         }
     }
 
@@ -68,7 +67,7 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 
             var injectRequests = new List<InjectRequest>
             {
-                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js?v=gallery-settings-1",
+                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js?v=blocks-2",
                     InjectScope.Scoped),
                 ScriptInjectRequest.FromUrl("editorjs", EditorJSOptions.Value.EditorJSScriptUrl, InjectScope.Scoped)
             };
@@ -90,7 +89,6 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
             CurrentValue ?? new EditorJSData(), toolsPayload, GetI18n(), AntiForgery.GetAntiforgeryToken()?.Value);
         initialized = true;
 
-        // catch up on a parameter change OnParametersSetAsync skipped while initialized was still false
         if (!ReferenceEquals(CurrentValue, lastSentData))
         {
             lastSentData = CurrentValue;
@@ -113,7 +111,6 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
     public async Task OnSave(IJSStreamReference dataStream)
     {
         await using var reference = dataStream;
-        // ponytail: 4 MiB per edit; make this configurable if documents grow beyond that size.
         await using var stream = await dataStream.OpenReadStreamAsync(maxAllowedSize: 4 * 1024 * 1024);
         var data = await JsonSerializer.DeserializeAsync<EditorJSData>(stream, SaveOptions);
         if (data is null)

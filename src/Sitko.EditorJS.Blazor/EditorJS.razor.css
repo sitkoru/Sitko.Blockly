@@ -1,4 +1,4 @@
-﻿
+
 ::deep h1.ce-header {
   font-size: var(--mud-typography-h1-size, 6rem);
   font-weight: var(--mud-typography-h1-weight, 300);
@@ -33,4 +33,32 @@
   font-size: var(--mud-typography-h6-size, 1.25rem);
   font-weight: var(--mud-typography-h6-weight, 500);
   line-height: var(--mud-typography-h6-lineheight, 1.6);
+}
+
+::deep .sitko-hidden-block {
+  opacity: .5;
+}
+
+::deep .sitko-hidden-block::after {
+  content: attr(data-hidden-label);
+  display: inline-block;
+  margin-left: .5rem;
+  font-size: .75rem;
+}
+
+::deep .sitko-block-tool label {
+  display: block;
+  margin: .5rem 0;
+}
+
+::deep .sitko-block-tool input[type="text"],
+::deep .sitko-block-tool input[type="url"] {
+  display: block;
+  width: 100%;
+  padding: .35rem;
+}
+
+::deep .sitko-quote-tool > button,
+::deep .sitko-quote-tool > span {
+  margin-right: .5rem;
 }
