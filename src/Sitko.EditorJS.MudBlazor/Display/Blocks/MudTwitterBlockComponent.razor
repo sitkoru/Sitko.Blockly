@@ -1,0 +1,8 @@
+@using Sitko.EditorJS.Blocks.Twitter
+@inherits BlockComponent<TwitterBlock>
+
+@if (!string.IsNullOrWhiteSpace(Block.Data.TweetId) && !string.IsNullOrWhiteSpace(Block.Data.TweetAuthor))
+{
+    var url = "https://twitter.com/" + Uri.EscapeDataString(Block.Data.TweetAuthor) + "/status/" + Uri.EscapeDataString(Block.Data.TweetId);
+    <a href="@url" target="_blank" rel="noopener noreferrer">@url</a>
+}

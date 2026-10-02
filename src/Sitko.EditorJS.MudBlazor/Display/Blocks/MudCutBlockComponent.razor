@@ -1,0 +1,20 @@
+@using Sitko.EditorJS.Blocks.Cut
+@inherits BlockComponent<CutBlock>
+
+@if (IsSafeLink(EntityUrl))
+{
+    <a href="@EntityUrl">@Block.Data.ButtonText</a>
+}
+else
+{
+    <span>@Block.Data.ButtonText</span>
+}
+
+@code {
+    [Parameter] public string? EntityUrl { get; set; }
+
+    private static bool IsSafeLink(string? url) =>
+        !string.IsNullOrWhiteSpace(url) &&
+        (url.StartsWith('/') && !url.StartsWith("//") && !url.Contains('\\') ||
+         Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https");
+}

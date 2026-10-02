@@ -1,0 +1,40 @@
+@using Sitko.EditorJS.Blocks.Twitch
+@inherits BlockComponent<TwitchBlock>
+@inject NavigationManager Navigation
+
+@if (GetEmbedUrl() is { } embed)
+{
+    <iframe src="@embed" title="Twitch stream" loading="lazy" allow="autoplay; fullscreen" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>
+}
+else if (GetLink() is { } url)
+{
+    <a href="@url" target="_blank" rel="noopener noreferrer">@url</a>
+}
+
+@code {
+    private string? GetEmbedUrl()
+    {
+        var parent = Uri.EscapeDataString(new Uri(Navigation.BaseUri).Host);
+        if (!string.IsNullOrWhiteSpace(Block.Data.VideoId))
+            return "https://player.twitch.tv/?video=" + Uri.EscapeDataString(Block.Data.VideoId) + "&parent=" + parent;
+        if (!string.IsNullOrWhiteSpace(Block.Data.ChannelId))
+            return "https://player.twitch.tv/?channel=" + Uri.EscapeDataString(Block.Data.ChannelId) + "&parent=" + parent;
+        return null;
+    }
+
+    private string? GetLink()
+    {
+        var video = Block.Data.VideoId;
+        var channel = Block.Data.ChannelId;
+        var collection = Block.Data.CollectionId;
+        if (!string.IsNullOrWhiteSpace(collection) && !string.IsNullOrWhiteSpace(video))
+            return "https://www.twitch.tv/videos/" + Uri.EscapeDataString(video) +
+                   "?collection=" + Uri.EscapeDataString(collection) + "&filter=collections";
+        if (!string.IsNullOrWhiteSpace(collection))
+            return "https://www.twitch.tv/collections/" + Uri.EscapeDataString(collection);
+        if (!string.IsNullOrWhiteSpace(channel))
+            return "https://www.twitch.tv/" + Uri.EscapeDataString(channel);
+        return string.IsNullOrWhiteSpace(video) ? null :
+            "https://www.twitch.tv/videos/" + Uri.EscapeDataString(video);
+    }
+}

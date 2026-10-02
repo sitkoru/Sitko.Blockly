@@ -1,0 +1,8 @@
+@using Sitko.EditorJS.Blocks.Youtube
+@inherits BlockComponent<YoutubeBlock>
+
+@if (!string.IsNullOrWhiteSpace(Block.Data.YoutubeId))
+{
+    var url = "https://www.youtube-nocookie.com/embed/" + Uri.EscapeDataString(Block.Data.YoutubeId);
+    <iframe src="@url" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>
+}

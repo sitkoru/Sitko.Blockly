@@ -13,7 +13,7 @@
             <MudButton Href="@($"/Posts/{post.Id}/Edit")" Variant="Variant.Text" Color="Color.Primary">Edit</MudButton>
         </MudCardActions>
         <MudCardContent>
-            <BlocksList Blocks="post.EditorJSBlocks.Blocks"/>
+            <BlocksList Blocks="post.EditorJSBlocks.Blocks" Preview="true" EntityUrl="@($"/Posts/{post.Id}")"/>
         </MudCardContent>
     </MudCard>
 }

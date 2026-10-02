@@ -1,0 +1,7 @@
+@using Sitko.EditorJS.Blocks.Iframe
+@inherits BlockComponent<IframeBlock>
+
+@if (Uri.TryCreate(Block.Data.Src, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https")
+{
+    <iframe src="@Block.Data.Src" title="Embedded content" loading="lazy" sandbox="allow-scripts allow-forms allow-popups allow-presentation" style="width:100%;min-height:360px;border:0"></iframe>
+}

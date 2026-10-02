@@ -1,8 +1,27 @@
 @using Microsoft.Extensions.Options
 @using Sitko.EditorJS.Blocks
+@using Sitko.EditorJS.Blocks.Cut
 @inject IOptions<EditorJSDisplayOptions> DisplayOptions
 @foreach (var block in Blocks)
 {
+    if (block.Tunes?.Visibility?.Visible == false)
+    {
+        continue;
+    }
+    if (block is CutBlock)
+    {
+        if (Preview && DisplayOptions.Value.Components.TryGetValue(block.GetType(), out var cutComponent))
+        {
+            <div class="editorjs editorjs-cut">
+                <DynamicComponent Type="cutComponent" Parameters="@GetCutParameters(block)"/>
+            </div>
+        }
+        if (Preview)
+        {
+            break;
+        }
+        continue;
+    }
     if (DisplayOptions.Value.Components.TryGetValue(block.GetType(), out var component))
     {
         <div class="@GetCssClass(block)" @key="block">
@@ -13,9 +32,16 @@
 
 @code {
     [EditorRequired] [Parameter] public IEnumerable<ContentBlock> Blocks { get; set; } = null!;
+    [Parameter] public bool Preview { get; set; }
+    [Parameter] public string? EntityUrl { get; set; }
 
     private static string GetCssClass(ContentBlock block) =>
         ContentBlocksRegistry.TryGetKey(block.GetType(), out var key) ? $"editorjs editorjs-{key}" : "editorjs";
 
     private static Dictionary<string, object> GetParameters(ContentBlock block) => new() { ["Block"] = block };
+
+    private Dictionary<string, object> GetCutParameters(ContentBlock block) => new()
+    {
+        ["Block"] = block, ["EntityUrl"] = EntityUrl!
+    };
 }

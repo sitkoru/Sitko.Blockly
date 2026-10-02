@@ -6,6 +6,12 @@ using Sitko.EditorJS.Blocks.Gallery;
 using Sitko.EditorJS.Blocks.Header;
 using Sitko.EditorJS.Blocks.Image;
 using Sitko.EditorJS.Blocks.List;
+using Sitko.EditorJS.Blocks.Cut;
+using Sitko.EditorJS.Blocks.Files;
+using Sitko.EditorJS.Blocks.Iframe;
+using Sitko.EditorJS.Blocks.Youtube;
+using Sitko.EditorJS.Blocks.Twitter;
+using Sitko.EditorJS.Blocks.Twitch;
 using Sitko.EditorJS.Blocks.Paragraph;
 using Sitko.EditorJS.Blocks.Quote;
 using Sitko.EditorJS.Blocks.SimpleImage;
@@ -33,6 +39,12 @@ public static class ApplicationExtension
             options.Components[typeof(SimpleImageBlock)] = typeof(MudSimpleImageBlockComponent);
             options.Components[typeof(ImageBlock<TImageData>)] = typeof(MudImageBlockComponent<TImageData>);
             options.Components[typeof(GalleryBlock<TImageData>)] = typeof(MudGalleryBlockComponent<TImageData>);
+            options.Components[typeof(CutBlock)] = typeof(MudCutBlockComponent);
+            options.Components[typeof(FilesBlock<TImageData>)] = typeof(MudFilesBlockComponent<TImageData>);
+            options.Components[typeof(IframeBlock)] = typeof(MudIframeBlockComponent);
+            options.Components[typeof(YoutubeBlock)] = typeof(MudYoutubeBlockComponent);
+            options.Components[typeof(TwitterBlock)] = typeof(MudTwitterBlockComponent);
+            options.Components[typeof(TwitchBlock)] = typeof(MudTwitchBlockComponent);
         });
         return serviceCollection.AddEditorJS().AddDefaultBlocks<TImageData>();
     }

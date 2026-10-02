@@ -2,6 +2,10 @@
 @inherits BlockComponent<QuoteBlock>
 
 <blockquote class="blockquote">
+    @if (IsSafeUrl(Block.Data.Picture?.Url))
+    {
+        <img src="@Block.Data.Picture!.Url" alt="@Block.Data.Picture.FileName" style="max-width:100%;height:auto"/>
+    }
     <div>
         @Html.Sanitize(Block.Data.Text)
     </div>
@@ -13,4 +17,12 @@
             </cite>
         </footer>
     }
+    @if (IsSafeUrl(Block.Data.Link))
+    {
+        <a href="@Block.Data.Link" target="_blank" rel="noopener noreferrer">@Block.Data.Link</a>
+    }
 </blockquote>
+@code {
+    private static bool IsSafeUrl(string? url) =>
+        Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https";
+}

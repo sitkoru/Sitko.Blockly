@@ -16,6 +16,5 @@ public partial class ListComponent
         _ => "decimal"
     };
 
-    // Start only applies to the top-level list - EditorJS always numbers a nested list from 1.
     internal ListBlockMetaData NestedMeta => new() { CounterType = Meta.CounterType };
 }

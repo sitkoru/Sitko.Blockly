@@ -1,0 +1,13 @@
+@using Sitko.EditorJS.Blocks.Files
+@inherits BlockComponent<FilesBlock<TData>>
+@typeparam TData where TData : class, new()
+
+<ul>
+    @foreach (var file in Block.Data.Files)
+    {
+        if (Uri.TryCreate(file.Url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https")
+        {
+            <li><a href="@file.Url" download="@file.FileName">@file.FileName</a></li>
+        }
+    }
+</ul>
