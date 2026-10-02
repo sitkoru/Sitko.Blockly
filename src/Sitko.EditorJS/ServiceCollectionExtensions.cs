@@ -3,6 +3,12 @@ using Microsoft.Extensions.DependencyInjection;
 using Sitko.EditorJS.Blocks.Header;
 using Sitko.EditorJS.Blocks.Image;
 using Sitko.EditorJS.Blocks.List;
+using Sitko.EditorJS.Blocks.Cut;
+using Sitko.EditorJS.Blocks.Files;
+using Sitko.EditorJS.Blocks.Iframe;
+using Sitko.EditorJS.Blocks.Youtube;
+using Sitko.EditorJS.Blocks.Twitter;
+using Sitko.EditorJS.Blocks.Twitch;
 using Sitko.EditorJS.Blocks.Marker;
 using Sitko.EditorJS.Blocks.Paragraph;
 using Sitko.EditorJS.Blocks.Quote;
@@ -35,6 +41,12 @@ public static class ServiceCollectionExtensions
             .AddBlock<HeaderBlock, HeaderBlockOptions>()
             .AddBlock<SimpleImageBlock, SimpleImageBlockOptions>()
             .AddGalleryBlock<TImageData>()
-            .AddImageBlock<TImageData>();
+            .AddImageBlock<TImageData>()
+            .AddBlock<CutBlock, CutBlockOptions>()
+            .AddBlock<FilesBlock<TImageData>, FilesBlockOptions<TImageData>>()
+            .AddBlock<IframeBlock, IframeBlockOptions>()
+            .AddBlock<YoutubeBlock, YoutubeBlockOptions>()
+            .AddBlock<TwitterBlock, TwitterBlockOptions>()
+            .AddBlock<TwitchBlock, TwitchBlockOptions>();
 
 }

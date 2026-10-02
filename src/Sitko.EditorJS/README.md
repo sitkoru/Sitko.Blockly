@@ -7,7 +7,8 @@ Packages:
 - **Sitko.EditorJS** - block model, JSON (de)serialization, FluentValidation validators. No UI dependency.
 - **Sitko.EditorJS.Blazor** - the `<EditorJS>` input component and `<BlocksList>` display component.
 - **Sitko.EditorJS.MudBlazor** - MudBlazor display components for the default block set.
-- **Sitko.EditorJS.ImageStorage.Server** - `Sitko.Core.Storage`-backed image upload endpoint.
+- **Sitko.EditorJS.Storage.Server** - `Sitko.Core.Storage`-backed image and attachment upload endpoints.
+- **Sitko.EditorJS.BlocklyConverter** - one-way conversion of typed Blockly blocks to EditorJS documents.
 
 ## Getting started (MudBlazor)
 
@@ -15,6 +16,9 @@ Packages:
 // server or WASM Program.cs
 builder.Services.AddEditorJSMudBlazor<StorageItem>();
 ```
+
+Cut, Files, Iframe, YouTube, Twitter, and Twitch are part of the default block set. See the
+`Sitko.EditorJS.BlocklyConverter` README for conversion and attachment upload setup.
 
 Using the `<EditorJS>` input component without the MudBlazor display package? Call
 `builder.Services.AddEditorJSBlazor()` yourself first - it registers the `IScriptInjector` the component
@@ -65,11 +69,11 @@ RuleFor(post => post.EditorJSBlocks).SetValidator(new EditorJSDataValidator<Stor
 
 ## Image uploads
 
-`AddEditorJSImage<TStorageOptions>` maps an anonymous upload endpoint - it has no built-in
+`AddEditorJSStorage<TStorageOptions>` maps an anonymous upload endpoint - it has no built-in
 authorization, so add your own before exposing it:
 
 ```csharp
-builder.AddEditorJSImage<StorageItem>(options =>
+builder.AddEditorJSStorage<MyStorageOptions>(options =>
 {
     options.ConfigureEndpoint = route => route.RequireAuthorization();
 });

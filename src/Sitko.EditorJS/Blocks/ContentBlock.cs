@@ -1,4 +1,3 @@
-using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Sitko.EditorJS.Json;
 
@@ -11,7 +10,7 @@ public abstract record ContentBlock
 
     [JsonPropertyName("tunes")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-    public JsonObject? Tunes { get; init; }
+    public ContentBlockTunes? Tunes { get; init; }
 }
 
 public record ContentBlock<TData>

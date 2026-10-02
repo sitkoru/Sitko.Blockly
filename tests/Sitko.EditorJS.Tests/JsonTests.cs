@@ -83,15 +83,12 @@ public class JsonTests
         var tunedBlock = data.Blocks.OfType<ParagraphBlock>().FirstOrDefault(b => b.Id == "Hgq37g4Gh_");
         tunedBlock.Should().NotBeNull();
         tunedBlock!.Tunes.Should().NotBeNull();
-        tunedBlock.Tunes!["alignment"]!["alignment"]!.GetValue<string>().Should().Be("center");
+        tunedBlock.Tunes!.Additional["alignment"].GetProperty("alignment").GetString().Should().Be("center");
 
-        // A block type this process doesn't know about must not fail the whole document -
-        // it has to survive as an UnknownBlock instead of being dropped.
         var unknownBlock = data.Blocks.OfType<UnknownBlock>().FirstOrDefault(b => b.Id == "unknown1");
         unknownBlock.Should().NotBeNull();
         unknownBlock!.Raw["type"]!.GetValue<string>().Should().Be("someFutureBlock");
 
-        // ... and it must round-trip back unchanged, so saving the document doesn't silently drop it.
         var roundTripped = JsonSerializer.Deserialize<EditorJSData>(JsonSerializer.Serialize(data));
         var roundTrippedUnknown = roundTripped!.Blocks.OfType<UnknownBlock>().First();
         roundTrippedUnknown.Raw.ToJsonString().Should().Be(unknownBlock.Raw.ToJsonString());
@@ -118,6 +115,26 @@ public class JsonTests
         json.Should().Contain("\"type\":\"paragraph\"").And.Contain("\"type\":\"simpleImage\"");
         var data2 = JsonSerializer.Deserialize<EditorJSData>(json);
         data2.Should().BeEquivalentTo(data);
+    }
+
+    [Fact]
+    public void Tunes_RoundTripPreservesVisibilityAndOtherPlugins()
+    {
+        ContentBlocksRegistry.Clear();
+        ContentBlocksRegistry.Register<ParagraphBlock, ParagraphBlockOptions>();
+        const string json = """
+                            {"time":1,"version":"1","blocks":[{"id":"one","type":"paragraph","data":{"text":"test"},"tunes":{"visibility":{"visible":false},"alignment":{"alignment":"center"}}}]}
+                            """;
+
+        var document = JsonSerializer.Deserialize<EditorJSData>(json)!;
+        var block = Assert.IsType<ParagraphBlock>(document.Blocks.Single());
+        Assert.False(block.Tunes!.Visibility!.Visible);
+        Assert.Equal("center", block.Tunes.Additional["alignment"].GetProperty("alignment").GetString());
+
+        var saved = JsonSerializer.Deserialize<EditorJSData>(JsonSerializer.Serialize(document))!;
+        var savedBlock = Assert.IsType<ParagraphBlock>(saved.Blocks.Single());
+        Assert.False(savedBlock.Tunes!.Visibility!.Visible);
+        Assert.Equal("center", savedBlock.Tunes.Additional["alignment"].GetProperty("alignment").GetString());
     }
 
     [Fact]
