@@ -1,13 +1,14 @@
 ﻿@using Sitko.Blockly.Data.Entities
 
+@using Sitko.Core.Blazor.Forms
 @inherits BaseComponent
 <PostForm EntityId="PostId" OnAfterCreate="post => GoToPost(post)" Debug="true">
     <MudItem>
-        <MudTextField Label="Title" @bind-Value="context.Entity.Title" For="() => context.Entity.Title"/>
+        <MudTextField Label="Title" @bind-Value="context.Entity.Title" @bind-Value:after="() => UpdateChangesAsync(context.Form)" For="() => context.Entity.Title" Immediate="true"/>
     </MudItem>
     @* <MudBlocklyForm @bind-Value="context.Entity.Blocks" Options="blocksOptions"></MudBlocklyForm> *@
     @* <MudBlocklyForm Label="Secondary blocks" @bind-Value="context.Entity.SecondaryBlocks" Options="secondaryBlocksOptions"></MudBlocklyForm> *@
-    <EditorJS @bind-Value="context.Entity.EditorJSBlocks"/>
+    <EditorJS @bind-Value="context.Entity.EditorJSBlocks" @bind-Value:after="() => UpdateChangesAsync(context.Form)"/>
     @if (showValidationErrors && context.Form.Errors.Length > 0)
     {
         <MudAlert Severity="Severity.Error" Dense="true" Class="mt-2">
@@ -28,6 +29,12 @@
 
     [Parameter] public Guid PostId { get; set; }
     private bool showValidationErrors;
+
+    private static async Task UpdateChangesAsync(BaseForm<Post> form)
+    {
+        await form.DetectChangesAsync();
+        await form.NotifyStateChangeAsync();
+    }
 
     private async Task SaveAsync(Func<Task> save)
     {

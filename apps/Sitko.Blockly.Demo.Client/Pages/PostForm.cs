@@ -1,8 +1,8 @@
 ﻿using FluentValidation;
-using KellermanSoftware.CompareNetObjects;
-using Sitko.Blockly.Blazor.Extensions;
 using Sitko.Blockly.Data.Entities;
 using Sitko.Blockly.Validation;
+using Sitko.Core.App.Json;
+using Sitko.Core.Blazor.Forms;
 using Sitko.Core.Blazor.MudBlazorComponents;
 using Sitko.Core.Repository;
 using Sitko.Core.Storage;
@@ -12,10 +12,18 @@ namespace Sitko.Blockly.Demo.Client.Pages;
 
 public class PostForm : BaseMudRepositoryForm<Post, Guid, IRepository<Post, Guid>>
 {
-    protected override void ConfigureComparer(ComparisonConfig comparisonConfig)
+    protected override Task<FormChange[]> DetectChangesAsync(Post entity)
     {
-        base.ConfigureComparer(comparisonConfig);
-        comparisonConfig.AddBlocklyCollectionMapping();
+        if (IsNew || EntitySnapshot is null)
+        {
+            return Task.FromResult<FormChange[]>([]);
+        }
+
+        var original = JsonHelper.SerializeWithMetadata(EntitySnapshot);
+        var current = JsonHelper.SerializeWithMetadata(CreateEntitySnapshot(entity)!);
+        return Task.FromResult<FormChange[]>(original == current
+            ? []
+            : [new FormChange(nameof(Post), EntitySnapshot, entity, "Saved", "Modified")]);
     }
 }
 
