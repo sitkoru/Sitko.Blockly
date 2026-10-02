@@ -1,8 +1,8 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <RootNamespace>Sitko.EditorJS.Image</RootNamespace>
-        <Description>Sitko.Core.Storage-backed image upload endpoint for the EditorJS image/gallery blocks.</Description>
+        <RootNamespace>Sitko.EditorJS.Storage.Server</RootNamespace>
+        <Description>Sitko.Core.Storage-backed image and attachment upload endpoints for EditorJS blocks.</Description>
     </PropertyGroup>
 
     <ItemGroup>

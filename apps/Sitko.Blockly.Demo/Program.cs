@@ -14,7 +14,9 @@ using Sitko.Core.Repository.EntityFrameworkCore;
 using Sitko.Core.Storage;
 using Sitko.Core.Storage.FileSystem;
 using Sitko.Core.Storage.Metadata.Postgres;
-using Sitko.EditorJS.Image;
+using Sitko.EditorJS.Storage.Server;
+using Sitko.EditorJS.Blocks.Files;
+using Sitko.EditorJS.Blocks.Quote;
 using Sitko.EditorJS.MudBlazor;
 using Sitko.EditorJS.Blazor.Display;
 
@@ -38,10 +40,17 @@ builder
 
 builder.Services.AddEditorJSMudBlazor<StorageItem>()
     .AddBlock<DemoCustomBlock, DemoCustomBlockOptions>();
+builder.Services.Configure<FilesBlockOptions<StorageItem>>(options => options.Config.UploadUrl = "/upload/attachment");
+builder.Services.Configure<QuoteBlockOptions>(options => options.Config.UploadUrl = "/upload/file");
 builder.Services.Configure<EditorJSDisplayOptions>(options =>
     options.Components[typeof(DemoCustomBlock)] = typeof(DemoCustomBlockComponent));
 builder.Services.AddScoped<IValidator<Post>, PostFormValidator>();
-builder.AddEditorJSImage<BlocklyStorageOptions>();
+builder.AddEditorJSStorage<BlocklyStorageOptions>(options =>
+{
+    options.UploadAttachmentRoute = "/upload/attachment";
+    options.AllowedAttachmentMimeTypes =
+        ["application/pdf", "text/plain", "application/zip", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"];
+});
 
 var app = builder.Build();
 

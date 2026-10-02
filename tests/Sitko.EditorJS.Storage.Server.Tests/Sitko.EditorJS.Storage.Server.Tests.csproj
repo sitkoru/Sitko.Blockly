@@ -32,7 +32,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\src\Sitko.EditorJS.ImageStorage.Server\Sitko.EditorJS.ImageStorage.Server.csproj" />
+      <ProjectReference Include="..\..\src\Sitko.EditorJS.Storage.Server\Sitko.EditorJS.Storage.Server.csproj" />
     </ItemGroup>
 
 </Project>

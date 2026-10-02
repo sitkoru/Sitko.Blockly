@@ -1,11 +1,11 @@
 using FluentAssertions;
 using Sitko.Core.Storage;
 
-namespace Sitko.EditorJS.Image.Tests;
+namespace Sitko.EditorJS.Storage.Server.Tests;
 
 public class TestStorageOptions : StorageOptions;
 
-public class EditorJSImageModuleTests
+public class EditorJSStorageModuleTests
 {
     private const long MaxFileSize = 1024;
 
@@ -18,6 +18,6 @@ public class EditorJSImageModuleTests
     [InlineData("text/html", 100, false)]
     [InlineData("image/png", 0, false)]
     [InlineData("image/png", MaxFileSize + 1, false)]
-    public void IsValidUpload_ReturnsExpected(string? contentType, long length, bool expected) =>
-        EditorJSImageModule<TestStorageOptions>.IsValidUpload(contentType, length, MaxFileSize).Should().Be(expected);
+    public void IsValidUploadReturnsExpected(string? contentType, long length, bool expected) =>
+        EditorJSStorageModule<TestStorageOptions>.IsValidUpload(contentType, length, MaxFileSize).Should().Be(expected);
 }
