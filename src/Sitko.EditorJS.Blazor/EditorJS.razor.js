@@ -255,7 +255,9 @@ if (!window.SitkoEditorJS) {
         if (tool.className === 'ImageGallery') {
           toolClass = class extends toolClass {
             constructor(options) {
-              super(options);
+              super({...options, config: {...options.config,
+                maxElementCount: Math.max(options.config?.maxElementCount ?? 10, options.data?.files?.length ?? 0)
+              }});
               this.blockApi = options.block;
               this.data.autoCycle = options.data?.autoCycle ?? true;
               this.data.autoCycleIntervalSeconds = options.data?.autoCycleIntervalSeconds ?? 2;
