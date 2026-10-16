@@ -1,7 +1,7 @@
 @using Sitko.EditorJS.Blocks.Quote
 @inherits BlockComponent<QuoteBlock>
 
-<blockquote class="blockquote">
+<blockquote class="blockquote" style="text-align:@Alignment">
     @if (IsSafeUrl(Block.Data.Picture?.Url))
     {
         <img src="@Block.Data.Picture!.Url" alt="@Block.Data.Picture.FileName" style="max-width:100%;height:auto"/>
@@ -23,6 +23,8 @@
     }
 </blockquote>
 @code {
+    private string Alignment => Block.Data.Alignment is "center" or "right" ? Block.Data.Alignment : "left";
+
     private static bool IsSafeUrl(string? url) =>
         Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https";
 }
