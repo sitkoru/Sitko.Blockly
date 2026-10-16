@@ -16,32 +16,32 @@ public class EditorJSDataValidator<TImageData> : AbstractValidator<EditorJSData>
         RuleForEach(data => data.Blocks).SetInheritanceValidator(v => v
             .Add(new InlineValidator<HeaderBlock>
             {
-                i => i.RuleFor(b => b.Data.Text)
+                i => i.RuleFor(b => b.Data == null ? null : b.Data.Text)
                     .NotEmpty().WithMessage(_ => T("HeaderTextIsRequired"))
             })
             .Add(new InlineValidator<QuoteBlock>
             {
-                i => i.RuleFor(b => b.Data.Text)
+                i => i.RuleFor(b => b.Data == null ? null : b.Data.Text)
                     .NotEmpty().WithMessage(_ => T("QuoteTextIsRequired"))
             })
             .Add(new InlineValidator<ListBlock>
             {
-                i => i.RuleFor(b => b.Data.Items)
+                i => i.RuleFor(b => b.Data == null ? null : b.Data.Items)
                     .NotEmpty().WithMessage(_ => T("ListItemsAreRequired"))
             })
             .Add(new InlineValidator<TableBlock>
             {
-                i => i.RuleFor(b => b.Data.Content)
+                i => i.RuleFor(b => b.Data == null ? null : b.Data.Content)
                     .NotEmpty().WithMessage(_ => T("TableRowsAreRequired"))
             })
             .Add(new InlineValidator<ImageBlock<TImageData>>
             {
-                i => i.RuleFor(b => b.Data.File.Url)
+                i => i.RuleFor(b => b.Data == null || b.Data.File == null ? null : b.Data.File.Url)
                     .NotEmpty().WithMessage(_ => T("ImageIsRequired"))
             })
             .Add(new InlineValidator<GalleryBlock<TImageData>>
             {
-                i => i.RuleFor(b => b.Data.Files)
+                i => i.RuleFor(b => b.Data == null ? null : b.Data.Files)
                     .NotEmpty().WithMessage(_ => T("GalleryImageIsRequired"))
             }));
 
