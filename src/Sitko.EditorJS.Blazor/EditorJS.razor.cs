@@ -26,9 +26,14 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 
     public Guid Id { get; } = Guid.NewGuid();
 
+    public Task FlushAsync() => initialized
+        ? JsRuntime.InvokeVoidAsync("window.SitkoEditorJS.flush", Id.ToString()).AsTask()
+        : Task.CompletedTask;
+
     public async ValueTask DisposeAsync()
     {
         GC.SuppressFinalize(this);
+        ((IDisposable)this).Dispose();
         if (instance is null)
         {
             return;
@@ -67,7 +72,7 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
 
             var injectRequests = new List<InjectRequest>
             {
-                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js?v=blocks-2",
+                ScriptInjectRequest.FromUrl("SitkoEditorJS", "_content/Sitko.EditorJS.Blazor/EditorJS.razor.js?v=blocks-3",
                     InjectScope.Scoped),
                 ScriptInjectRequest.FromUrl("editorjs", EditorJSOptions.Value.EditorJSScriptUrl, InjectScope.Scoped)
             };
@@ -119,7 +124,12 @@ public partial class EditorJS : InputBase<EditorJSData>, IAsyncDisposable
         }
 
         lastSentData = data;
-        CurrentValue = data;
+        if (!ReferenceEquals(Value, data))
+        {
+            Value = data;
+            await ValueChanged.InvokeAsync(data);
+            EditContext?.NotifyFieldChanged(FieldIdentifier);
+        }
         StateHasChanged();
     }
 

@@ -3,6 +3,8 @@ if (!window.SitkoEditorJS) {
     editors: {},
     instances: {},
     timeouts: {},
+    pendingSaves: {},
+    saveFunctions: {},
     init: function (id, instance, data, tools, i18n, antiForgeryToken) {
       if (!document.getElementById('sitko-editorjs-table-toolbox-style')) {
         const style = document.createElement('style');
@@ -26,6 +28,20 @@ if (!window.SitkoEditorJS) {
         }
         return template.innerHTML;
       };
+      const save = async () => {
+        const outputData = await window.SitkoEditorJS.editors[id].save();
+        for (const block of outputData.blocks) {
+          Object.assign(block.data, preservedRichText.get(block.id));
+        }
+        const stream = DotNet.createJSStreamReference(new Blob([JSON.stringify(outputData)]));
+        await window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', stream);
+      };
+      window.SitkoEditorJS.saveFunctions[id] = () => {
+        const previous = window.SitkoEditorJS.pendingSaves[id] || Promise.resolve();
+        const pending = previous.catch(() => {}).then(save);
+        window.SitkoEditorJS.pendingSaves[id] = pending;
+        return pending;
+      };
       const editorConfig = {
         holder: id,
         minHeight: 0,
@@ -38,14 +54,7 @@ if (!window.SitkoEditorJS) {
           }
           window.SitkoEditorJS.timeouts[id] = setTimeout(function () {
             delete window.SitkoEditorJS.timeouts[id];
-            window.SitkoEditorJS.editors[id].save().then(function (outputData) {
-              for (const block of outputData.blocks) {
-                Object.assign(block.data, preservedRichText.get(block.id));
-              }
-              const stream = DotNet.createJSStreamReference(new Blob([JSON.stringify(outputData)]));
-              window.SitkoEditorJS.instances[id].invokeMethodAsync('OnSave', stream)
-                .catch(error => console.error('EditorJS data transfer failed', error));
-            }).catch(function (error) {
+            window.SitkoEditorJS.saveFunctions[id]().catch(function (error) {
               console.error('EditorJS save failed', error);
             });
           }, 300);
@@ -320,6 +329,13 @@ if (!window.SitkoEditorJS) {
         });
       }
     },
+    flush: function (id) {
+      if (window.SitkoEditorJS.timeouts[id]) {
+        clearTimeout(window.SitkoEditorJS.timeouts[id]);
+        delete window.SitkoEditorJS.timeouts[id];
+      }
+      return window.SitkoEditorJS.saveFunctions[id]?.();
+    },
     destroy: function (id) {
       if (window.SitkoEditorJS.timeouts[id]) {
         clearTimeout(window.SitkoEditorJS.timeouts[id]);
@@ -331,6 +347,8 @@ if (!window.SitkoEditorJS) {
         delete window.SitkoEditorJS.editors[id];
       }
       delete window.SitkoEditorJS.instances[id];
+      delete window.SitkoEditorJS.pendingSaves[id];
+      delete window.SitkoEditorJS.saveFunctions[id];
     }
   };
 }
