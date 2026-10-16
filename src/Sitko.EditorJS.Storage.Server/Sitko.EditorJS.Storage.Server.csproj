@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
+        <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
         <RootNamespace>Sitko.EditorJS.Storage.Server</RootNamespace>
         <Description>Sitko.Core.Storage-backed image and attachment upload endpoints for EditorJS blocks.</Description>
     </PropertyGroup>
