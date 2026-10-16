@@ -16,7 +16,9 @@ else if (GetLink() is { } url)
     {
         var parent = Uri.EscapeDataString(new Uri(Navigation.BaseUri).Host);
         if (!string.IsNullOrWhiteSpace(Block.Data.VideoId))
-            return "https://player.twitch.tv/?video=" + Uri.EscapeDataString(Block.Data.VideoId) + "&parent=" + parent;
+            return "https://player.twitch.tv/?video=" + Uri.EscapeDataString(Block.Data.VideoId) +
+                   (string.IsNullOrWhiteSpace(Block.Data.CollectionId) ? "" : "&collection=" + Uri.EscapeDataString(Block.Data.CollectionId)) +
+                   "&parent=" + parent;
         if (!string.IsNullOrWhiteSpace(Block.Data.ChannelId))
             return "https://player.twitch.tv/?channel=" + Uri.EscapeDataString(Block.Data.ChannelId) + "&parent=" + parent;
         return null;
