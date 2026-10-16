@@ -17,7 +17,7 @@ if (!window.SitkoEditorJS) {
       const safeHtml = (html, api) => {
         if (typeof html !== 'string') return html;
         const cleaned = api.sanitizer.clean(html, {
-          a: {href: true}, b: {}, strong: {}, i: {}, em: {}, u: {}, s: {},
+          a: {href: true}, b: {}, strong: {}, i: {}, em: {}, u: {}, s: {}, mark: {},
           br: {}, p: {}, div: {}, span: {}, ul: {}, ol: {}, li: {}, blockquote: {}, code: {}
         });
         const template = document.createElement('template');
@@ -109,6 +109,7 @@ if (!window.SitkoEditorJS) {
               super({...options, data: {...options.data, text: safeHtml(options.data?.text, options.api)}});
               this.originalText = options.data?.text;
               this.blockId = options.block.id;
+              this.paragraphApi = options.api;
             }
             render() {
               const element = super.render();
@@ -121,7 +122,7 @@ if (!window.SitkoEditorJS) {
               if (this.originalText !== undefined && this.element.innerHTML === this.initialHtml) {
                 preservedRichText.set(this.blockId, {text: this.originalText});
               } else {
-                preservedRichText.delete(this.blockId);
+                preservedRichText.set(this.blockId, {text: safeHtml(this.element.innerHTML, this.paragraphApi)});
               }
               return saved;
             }
@@ -226,15 +227,15 @@ if (!window.SitkoEditorJS) {
             }
             async save(content) {
               const saved = {...await super.save(content), link: this.link, picture: this.picture};
-              const unchanged = {
+              const preserved = {
                 link: this.linkEdited ? this.link : this.originalLink,
-                picture: this.picture
+                picture: this.picture,
+                text: this.originalText !== undefined && this.quoteText?.innerHTML === this.initialTextHtml
+                  ? this.originalText : safeHtml(this.quoteText?.innerHTML, this.quoteApi),
+                caption: this.originalCaption !== undefined && this.quoteCaption?.innerHTML === this.initialCaptionHtml
+                  ? this.originalCaption : safeHtml(this.quoteCaption?.innerHTML, this.quoteApi)
               };
-              if (this.originalText !== undefined && this.quoteText?.innerHTML === this.initialTextHtml)
-                unchanged.text = this.originalText;
-              if (this.originalCaption !== undefined && this.quoteCaption?.innerHTML === this.initialCaptionHtml)
-                unchanged.caption = this.originalCaption;
-              preservedRichText.set(this.blockId, unchanged);
+              preservedRichText.set(this.blockId, preserved);
               return saved;
             }
           };

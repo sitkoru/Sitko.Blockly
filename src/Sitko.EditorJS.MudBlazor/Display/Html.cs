@@ -14,7 +14,7 @@ internal static class Html
     {
         var sanitizer = new HtmlSanitizer(new HtmlSanitizerOptions
         {
-            AllowedTags = new HashSet<string> { "b", "i", "u", "s", "mark", "code", "br", "a" },
+            AllowedTags = new HashSet<string> { "b", "i", "u", "s", "mark", "code", "br", "a", "p", "div", "span", "strong", "em", "ul", "ol", "li", "blockquote" },
             AllowedAttributes = new HashSet<string> { "href" }
         });
         sanitizer.PostProcessNode += (_, e) =>
