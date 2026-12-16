@@ -9,18 +9,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: ghcr.io/sitkoru/actions-container
+    permissions:
+      contents: read
+      id-token: write
     env:
-      PROJECT: Sitko.Blockly
       BLAZOR_PROJECT: Sitko.Blockly.Blazor
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Prepare
-        id: prep
-        shell: bash
-        run: |
-          VERSION=${GITHUB_REF#refs/tags/}
-          echo ::set-output name=version::${VERSION}
+        with:
+          persist-credentials: false
       - name: Install node.js
         uses: actions/setup-node@v4
         with:
@@ -34,46 +32,23 @@ jobs:
         run: |
           npm ci
           npm run prod
-      - name: Publish main library
-        uses: sitkoru/nuget-release-action@v1
+      - name: Create packages
+        shell: bash
+        run: |
+          for project in Sitko.Blockly Sitko.Blockly.Blazor Sitko.Blockly.AntDesign \
+                         Sitko.Blockly.MudBlazor Sitko.Blockly.EntityFrameworkCore Sitko.Blockly.HtmlParser; do
+            dotnet pack "src/$project/$project.csproj" -c Release -p:Version="$GITHUB_REF_NAME" -o packages
+          done
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
         with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly/Sitko.Blockly.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish Blazor library
-        uses: sitkoru/nuget-release-action@v1
-        with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly.Blazor/Sitko.Blockly.Blazor.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish AntDesign library
-        uses: sitkoru/nuget-release-action@v1
-        with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly.AntDesign/Sitko.Blockly.AntDesign.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish MudBlazor library
-        uses: sitkoru/nuget-release-action@v1
-        with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly.MudBlazor/Sitko.Blockly.MudBlazor.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish EF library
-        uses: sitkoru/nuget-release-action@v1
-        with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly.EntityFrameworkCore/Sitko.Blockly.EntityFrameworkCore.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-      - name: Publish HtmlParser library
-        uses: sitkoru/nuget-release-action@v1
-        with:
-          version: ${{ steps.prep.outputs.version }}
-          project_path: src/Sitko.Blockly.HtmlParser/Sitko.Blockly.HtmlParser.csproj
-          nuget_host: https://api.nuget.org/v3/index.json
-          nuget_token: ${{ secrets.NUGET_API_KEY }}
-
+          user: ${{ secrets.NUGET_USER }}
+      - name: Publish packages to NuGet
+        shell: bash
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          for package in packages/*.nupkg; do
+            dotnet nuget push "$package" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate
+          done
