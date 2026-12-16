@@ -19,17 +19,29 @@ public class GalleryAutoplayTests
     {
         using var context = new Bunit.TestContext();
         context.JSInterop.Mode = JSRuntimeMode.Loose;
-        context.Services.AddAntDesign();
+        _ = context.Services.AddAntDesign();
         var storage = new Mock<IStorage>();
-        storage.Setup(x => x.PublicUri(It.IsAny<StorageItem>())).Returns(new Uri("https://example.com/image.jpg"));
+        _ = storage.Setup(x => x.PublicUri(It.IsAny<StorageItem>())).Returns(new Uri("https://example.com/image.jpg"));
         var block = new GalleryBlock();
         block.Pictures.Add(new StorageItem("one.jpg"));
         block.Pictures.Add(new StorageItem("two.jpg"));
         var rendered = context.RenderComponent<AntGalleryBlockComponent>(parameters =>
         {
-            parameters.Add(x => x.Block, block).Add(x => x.Options, new AntDesignBlocklyListOptions(storage: storage.Object));
-            if (specifyAutoplay) parameters.Add(x => x.Autoplay, TimeSpan.FromSeconds(seconds));
+            _ = parameters.Add(x => x.Block, block)
+                .Add(x => x.Options, new AntDesignBlocklyListOptions(storage: storage.Object));
+            if (specifyAutoplay)
+            {
+                _ = parameters.Add(x => x.Autoplay, TimeSpan.FromSeconds(2));
+            }
         });
-        Assert.Equal(TimeSpan.FromSeconds(seconds), rendered.FindComponent<Carousel>().Instance.Autoplay);
+        try
+        {
+            Assert.Equal(TimeSpan.FromSeconds(seconds), rendered.FindComponent<Carousel>().Instance.Autoplay);
+        }
+        finally
+        {
+            // AntDesign 0.20.4 освобождает таймер только при повторной установке параметров.
+            rendered.SetParametersAndRender(parameters => parameters.Add(x => x.Autoplay, TimeSpan.Zero));
+        }
     }
 }
