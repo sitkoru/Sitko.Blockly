@@ -6,7 +6,7 @@
         @if (Block.Pictures.Count > 1)
         {
             <div class="block-content">
-                <Carousel Autoplay="TimeSpan.FromSeconds(2)">
+                <Carousel Autoplay="Autoplay">
                     @foreach (var image in Block.Pictures)
                     {
                         <CarouselSlick>
