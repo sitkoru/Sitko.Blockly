@@ -6,32 +6,32 @@
   <ItemGroup>
     <PackageVersion Include="bunit" Version="1.40.0" />
     <PackageVersion Include="Moq" Version="4.20.72" />
-    <PackageVersion Include="GitHubActionsTestLogger" Version="2.4.1" />
-    <PackageVersion Include="HtmlAgilityPack" Version="1.12.4" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="8.0.21" />
-    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="8.0.21" />
-    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.21" />
+    <PackageVersion Include="Microsoft.Testing.Platform.MSBuild" Version="2.5.2" />
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.2" />
+    <PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
+    <PackageVersion Include="HtmlAgilityPack" Version="1.13.1" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.Web" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" />
     <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
     <PackageVersion Include="Sitko.Blazor.CKEditor.Bundle" Version="4.5.1" />
-    <PackageVersion Include="Sitko.Core.App" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor.AntDesign" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor.FileUpload" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor.MudBlazor" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor.MudBlazor.Server" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Blazor.Wasm" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Configuration.Vault" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Db.Postgres" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Repository" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Repository.EntityFrameworkCore" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Repository.Remote.Server" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Repository.Remote.Wasm" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Storage" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Storage.FileSystem" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Storage.Metadata.Postgres" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Storage.Remote" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Storage.Remote.Server" Version="11.87.1" />
-    <PackageVersion Include="Sitko.Core.Xunit" Version="11.87.1" />
+    <PackageVersion Include="Sitko.Core.App" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor.AntDesign" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor.FileUpload" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor.MudBlazor" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor.MudBlazor.Server" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Blazor.Wasm" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Configuration.Vault" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Db.Postgres" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Repository" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Repository.EntityFrameworkCore" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Storage" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Storage.FileSystem" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Storage.Metadata.Postgres" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Storage.Remote" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Storage.Remote.Server" Version="13.3.0" />
+    <PackageVersion Include="Sitko.Core.Xunit" Version="13.3.0" />
     <PackageVersion Include="Sitko.Blazor.ScriptInjector" Version="3.2.0" />
   </ItemGroup>
 </Project>

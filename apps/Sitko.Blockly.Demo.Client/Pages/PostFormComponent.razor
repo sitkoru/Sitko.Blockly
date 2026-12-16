@@ -4,9 +4,12 @@
 @using Sitko.Blazor.CKEditor.Bundle
 @using Sitko.Blockly.Data
 @using Sitko.Blockly.Data.Entities
+@using Sitko.Blockly.Demo.Client.Data
 
 @inherits BaseComponent
-<PostForm EntityId="PostId" OnAfterCreate="post => GoToPost(post)" Debug="true">
+@inject IPostEditor PostEditor
+<PostForm @key="PostId" GetEntity="GetPostAsync" Add="post => PostEditor.AddAsync(post)"
+          Update="post => PostEditor.UpdateAsync(post)" OnAfterCreate="GoToPost" Debug="true">
     <MudItem>
         <MudTextField Label="Title" @bind-Value="context.Entity.Title" For="() => context.Entity.Title"/>
     </MudItem>
@@ -20,6 +23,18 @@
 @code {
 
     [Parameter] public Guid PostId { get; set; }
+
+    private async Task<(bool IsNew, Post Entity)> GetPostAsync()
+    {
+        if (PostId == Guid.Empty)
+        {
+            return (true, new Post());
+        }
+
+        var post = await PostEditor.GetAsync(PostId) ??
+                   throw new InvalidOperationException($"Post {PostId} not found.");
+        return (false, post);
+    }
 
     private Task GoToPost(Post post)
     {

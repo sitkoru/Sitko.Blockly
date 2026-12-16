@@ -1,15 +1,21 @@
-﻿using FluentValidation;
+using System.Text.Json;
+using FluentValidation;
 using KellermanSoftware.CompareNetObjects;
 using Sitko.Blockly.Blazor.Extensions;
 using Sitko.Blockly.Data.Entities;
+using Sitko.Blockly.Json;
 using Sitko.Blockly.Validation;
 using Sitko.Core.Blazor.MudBlazorComponents;
-using Sitko.Core.Repository;
 
 namespace Sitko.Blockly.Demo.Client.Pages;
 
-public class PostForm : BaseMudRepositoryForm<Post, Guid, IRepository<Post, Guid>>
+public class PostForm : BaseMudForm<Post>
 {
+    protected override Post? CreateEntitySnapshot(Post? entity) =>
+        JsonSerializer.Deserialize<Post>(
+            JsonSerializer.SerializeToUtf8Bytes(entity, BlocklyJsonExtensions.BlocklyJsonOptions),
+            BlocklyJsonExtensions.BlocklyJsonOptions);
+
     protected override void ConfigureComparer(ComparisonConfig comparisonConfig)
     {
         base.ConfigureComparer(comparisonConfig);

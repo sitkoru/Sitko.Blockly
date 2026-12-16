@@ -45,9 +45,9 @@ jobs:
       - name: Create ef package
         run: dotnet pack -c Release src/${{ env.EF_PROJECT }}
       - name: Run main tests
-        run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_MAIN }}/${{ env.TESTS_PROJECT_MAIN }}.csproj
+        run: dotnet test --project tests/${{ env.TESTS_PROJECT_MAIN }}/${{ env.TESTS_PROJECT_MAIN }}.csproj
       - name: Run html parser tests
-        run: dotnet test --logger GitHubActions tests/${{ env.TESTS_PROJECT_PARSER }}/${{ env.TESTS_PROJECT_PARSER }}.csproj
+        run: dotnet test --project tests/${{ env.TESTS_PROJECT_PARSER }}/${{ env.TESTS_PROJECT_PARSER }}.csproj
 
   release:
     name: Release
